@@ -192,7 +192,7 @@ if ($evaluser)
 		$acc_lvl = $r_array['accessLevel'];
 		
 		// Search characters for any that match to the users account.
-		$result2 = mysql_query("select charId, account_name, char_name, classid, clanid, level, sex, maxhp, curhp, maxcp, curcp, maxmp, curmp, accesslevel, online, onlinetime from characters where account_name = \"$acc_name\" order by char_name",$con);
+		$result2 = mysql_query("select charId, account_name, char_name, classid, base_class, clanid, level, sex, maxhp, curhp, maxcp, curcp, maxmp, curmp, accesslevel, online, onlinetime from characters where account_name = \"$acc_name\" order by char_name",$con);
 		$count_res = 0;
 		$c_access = 0;
 		$c_onl = 0;
@@ -300,7 +300,8 @@ if ($evaluser)
 				$c_num = $r_array['charId'];
 				$c_accname = $r_array['account_name'];
 				$c_name = $r_array['char_name'];
-				$c_class = $r_array['classid'];
+				$c_active_class = $r_array['classid'];
+				$c_class = $r_array['base_class'] ? $r_array['base_class'] : $c_active_class;	// show the main class
 				$c_clanid = $r_array['clanid'];
 				$c_level = $r_array['level'];
 				$c_sex = $r_array['sex'];
@@ -399,7 +400,20 @@ if ($evaluser)
 				{	echo "<img src=\"" . $images_dir . "female.gif\" width=\"10\" height=\"14\" border=\"0\">"; }
 				else
 				{	echo "<img src=\"" . $images_dir . "male.gif\" width=\"10\" height=\"14\" border=\"0\">"; }
-				echo "</strong></p></td><td class=\"dropmain\"><p class=\"center\">$c_class_n</p></td><td class=\"dropmain\"><p class=\"center\">";
+				// Tooltip: main class and subclasses with levels, active one marked.
+				$dc_tip = "<b>" . xip_t('Main class') . ":</b> " . $c_class_n . " - " . $c_level . (($c_active_class == $c_class) ? " <b>(" . xip_t('active') . ")</b>" : "");
+				$dc_sub = mysql_query("select class_id, level from character_subclasses where charId = '$c_num' order by class_index",$con);
+				while ($dc_sub && ($dc_r = mysql_fetch_assoc($dc_sub)))
+				{
+					$dc_cr = mysql_query("select class_name from knightclass where id = '" . (int)$dc_r['class_id'] . "'",$con);
+					$dc_cn = ($dc_cr && mysql_num_rows($dc_cr)) ? class_rename(mysql_result($dc_cr,0,"class_name")) : $lang_unknown;
+					$dc_tip .= "<br>" . xip_t('Subclass') . ": " . $dc_cn . " - " . (int)$dc_r['level'] . (($dc_r['class_id'] == $c_active_class) ? " <b>(" . xip_t('active') . ")</b>" : "");
+				}
+				if (!isset($dc_tip_css))
+				{	$dc_tip_css = 1;
+					echo "<style>.dctip{position:relative;cursor:help;border-bottom:1px dotted #888}.dctip .dctipbox{display:none;position:absolute;left:50%;top:1.6em;transform:translateX(-50%);z-index:50;background:#fffbe6;color:#000;border:1px solid #444;padding:4px 8px;font-size:12px;font-weight:normal;white-space:nowrap;text-align:left}.dctip:hover .dctipbox{display:block}</style>";
+				}
+				echo "</strong></p></td><td class=\"dropmain\"><p class=\"center\"><span class=\"dctip\">$c_class_n<span class=\"dctipbox\">$dc_tip</span></span></p></td><td class=\"dropmain\"><p class=\"center\">";
 				if ($c_clan_n == "$lang_none")
 				{ echo "$c_clan_n"; }
 				else

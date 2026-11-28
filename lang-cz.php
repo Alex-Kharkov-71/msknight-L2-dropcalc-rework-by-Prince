@@ -283,4 +283,9 @@ $lang_imp = $lang_imp + array(
 	'Admin Hide Non-Spawned' => 'Admin: skrýt bez spawnu',
 	'Admin Show Non-Spawned' => 'Admin: zobrazit bez spawnu',
 );
+$lang_imp = $lang_imp + array(
+	'Main class' => 'Hlavní třída',
+	'Subclass' => 'Subclass',
+	'active' => 'aktivní',
+);
 ?>

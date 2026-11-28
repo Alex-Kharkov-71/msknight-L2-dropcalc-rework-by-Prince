@@ -284,4 +284,9 @@ $lang_imp = $lang_imp + array(
 	'Admin Hide Non-Spawned' => 'Admin: ukryj bez spawnu',
 	'Admin Show Non-Spawned' => 'Admin: pokaż bez spawnu',
 );
+$lang_imp = $lang_imp + array(
+	'Main class' => 'Klasa główna',
+	'Subclass' => 'Subklasa',
+	'active' => 'aktywna',
+);
 ?>
