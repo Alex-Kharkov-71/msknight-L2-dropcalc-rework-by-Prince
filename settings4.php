@@ -68,7 +68,7 @@ if ($evaluser)
 		}
 
 
-		echo "<p class=\"dropmain\">&nbsp;</p><h2 class=\"dropmain\">Character Permission Settings</h2>";
+		echo "<p class=\"dropmain\">&nbsp;</p><h2 class=\"dropmain\">".xip_t('Character Permission Settings')."</h2>";
 
 		// PHP8/L2JMobius fix: admin_command_access_rights i access_levels net (prava GM
 		// teper v XML-konfige servera) - zapis otklyuchena.
@@ -88,10 +88,10 @@ if ($evaluser)
 		
 		include('config-read.php');
 		echo "<table border=\"0\" cellpadding=\"3\" cellspacing=\"0\" class=\"blanktab\"><tr>";
-		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"Dropcalc Settings\" type=\"submit\" class=\"bigbut2\"></form></td>";
-		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings2.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"Technical Settings\" type=\"submit\" class=\"bigbut2\"></form></td>";
-		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings3.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"Cross Gameserver Settings\" type=\"submit\" class=\"bigbut2\"></form></td>";
-		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings4.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"Character Permission Settings\" type=\"submit\" class=\"bigbut2\"></form></td>";
+		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"".xip_t('Dropcalc Settings')."\" type=\"submit\" class=\"bigbut2\"></form></td>";
+		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings2.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"".xip_t('Technical Settings')."\" type=\"submit\" class=\"bigbut2\"></form></td>";
+		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings3.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"".xip_t('Cross Gameserver Settings')."\" type=\"submit\" class=\"bigbut2\"></form></td>";
+		echo "<td class=\"dropmain\" valign=\"top\"><form method=\"post\" action=\"settings4.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input value=\"".xip_t('Character Permission Settings')."\" type=\"submit\" class=\"bigbut2\"></form></td>";
 		echo "</tr></table>";
 		echo "<p>&nbsp;</p>";
 
@@ -132,7 +132,7 @@ if ($evaluser)
 			}
 		//<input name=\"new_group\" type=\"text\" length=\"3\" value=\"1\" maxlength=\"3\">
 		
-		echo "<input type=\"submit\" value=\"Add\" class=\"bigbut2\">
+		echo "<input type=\"submit\" value=\"".xip_t('Add')."\" class=\"bigbut2\">
 		</form></td></tr>";
 		while ($r_array = mysql_fetch_assoc($result))
 		{	
