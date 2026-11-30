@@ -174,8 +174,10 @@ if ($evaluser)
 		echo "<td class=\"dropmain\"><p class=\"dropmain\">$lang_unknown</p></td><td class=\"dropmain\"><img src=\"" . $images_dir . "r3.gif\"></td></tr>";
 		echo "</table></center>\n";
 		echo "<center><table border=\"0\" cellpadding=\"3\" cellspacing=\"0\" class=\"dropmain\"><tr><td class=\"dropmain\">";
+		echo "<div style=\"display:flex;flex-wrap:wrap;align-items:flex-start\">";
 		map($map_array, $images_dir, $map_nudge, 1);
 		map($map_array, $images_dir, $map_nudge, 2);
+		echo "</div>";
 		echo "</td></tr></table></center>";
 	}
 	else
