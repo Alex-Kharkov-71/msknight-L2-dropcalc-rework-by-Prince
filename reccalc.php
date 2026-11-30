@@ -199,7 +199,7 @@ global $max_rec_make;
 				}
 				echo "</strong></p></td>";
 
-				$sql = "select distinct rec_id from knightrecch where makes = '$item_no'";
+				$sql = "select distinct rec_id from knightrecch where rec_item = '$item_no'";
 				$result2 = mysql_query($sql,$con);
 				$qty_count = mysql_num_rows($result2);
 				$item_qty2 = $item_qty - $total_count;

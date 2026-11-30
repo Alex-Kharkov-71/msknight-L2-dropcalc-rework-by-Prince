@@ -980,7 +980,7 @@ if ($evaluser)
 						echo "<td class=\"dropmain\"><p class=\"dropmain\">$i_weight</p></td>";
 						echo "<td class=\"dropmain\"><p class=\"right\">$i_price</p></td>";
 						echo "<td class=\"dropmain\"><center><a href=\"ci-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&itemid=$i_id\" class=\"dropmain\"><img src=\"" . $images_dir . "butright.jpg\" width=\"25\" height=\"23\" border=\"0\"></a></center></td>";
-						$sql2 = "select rec_id, level from knightrecch where makes = '$i_id'";
+						$sql2 = "select rec_id, level from knightrecch where rec_item = '$i_id'";
 						$rec_result = mysql_query($sql2,$con);
 						$rec_count = mysql_num_rows($rec_result);
 						if ($rec_count)
@@ -1133,7 +1133,7 @@ if ($evaluser)
 						echo "<td class=\"dropmain\"><p class=\"dropmain\">$i_weight</p></td>";
 						echo "<td class=\"dropmain\"><p class=\"right\">$i_price</p></td>";
 						echo "<td class=\"dropmain\"><center><a href=\"ci-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&itemid=$i_id\" class=\"dropmain\"><img src=\"" . $images_dir . "butright.jpg\" width=\"25\" height=\"23\" border=\"0\"></a></center></td>";
-						$sql2 = "select rec_id, level from knightrecch where makes = '$i_id'";
+						$sql2 = "select rec_id, level from knightrecch where rec_item = '$i_id'";
 						$rec_result = mysql_query($sql2,$con);
 						$rec_count = mysql_num_rows($rec_result);
 						if ($rec_count)
@@ -1288,7 +1288,7 @@ if ($evaluser)
 						echo "<td class=\"dropmain\"><p class=\"dropmain\">$i_weight</p></td>";
 						echo "<td class=\"dropmain\"><p class=\"right\">$i_price</p></td>";
 						echo "<td class=\"dropmain\"><center><a href=\"ci-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&itemid=$i_id\" class=\"dropmain\"><img src=\"" . $images_dir . "butright.jpg\" width=\"25\" height=\"23\" border=\"0\"></a></center></td>";
-						$sql2 = "select rec_id, level from knightrecch where makes = '$i_id'";
+						$sql2 = "select rec_id, level from knightrecch where rec_item = '$i_id'";
 						$rec_result = mysql_query($sql2,$con);
 						$rec_count = mysql_num_rows($rec_result);
 						if ($rec_count)
