@@ -28,6 +28,9 @@ $ipaddr = $_SERVER["REMOTE_ADDR"];
 $next = (int) input_check($_REQUEST['next'],0);
 $ia = $next;
 $next++;
+$is_final = !empty($_REQUEST['final']);
+if ($is_final)
+{	$ia = 100000; $next = 100001;	}	// final page: only the summary, no files
 
 $langfile = $language_array[$langval][1];
 include($langfile);		// Import language variables.
@@ -276,10 +279,13 @@ if ($evaluser)
 		$name = xip_rangeName($ia);
 		$file_loc = ($ia >= 1000) ? ($custom_files[$ia - 1000] ?? "") : $file_loc_a . $name . "00-" . $name . "99.xml";
 		}
-		xip_batch_table($batch_rows, array(xip_t('File'), xip_t('Items')), $next * 100 / $end);
+		if (!$is_final)
+		{	xip_batch_table($batch_rows, array(xip_t('File'), xip_t('Items')), $next * 100 / $end);	}
 		if ($next < $end)
 		{	echo "<META content=\"1;url=importitems.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&next=$next\" http-equiv=refresh >\n";	}
-		if ($next >= $end)
+		elseif (!$is_final)
+		{	echo "<META content=\"1;url=importitems.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&next=0&final=1\" http-equiv=refresh >\n";	}
+		if ($is_final)
 		{	echo "<p>" . xip_t('import_complete') . "</p>";
 			require_once(__DIR__ . '/xmlparse_common.php');
 			xip_stat_report($con, 'items');	}
