@@ -56,12 +56,12 @@ function map($points, $images_dir, $map_nudge, $map_num, $zones = [])
 	{
 		$map_right = -166144;
 		$map_left = -329450;
-		$map_top = -246560;
+		$map_top = -246560 + intval((259838 + 246560) / 2); // only the lower half of the Gracia map has content (images/gracia_s.jpg)
 		$map_bottom = 259838;
-		$map_name="gracia";
+		$map_name="gracia_s";
 		$graphic_width = 312;
 	}
-	$graphic_height = 1000;
+	$graphic_height = ($map_num == 2) ? 500 : 1000;
 
 	$offset_x = 0;
 	$offset_y = 0;
