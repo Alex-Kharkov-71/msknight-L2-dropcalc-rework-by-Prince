@@ -534,4 +534,8 @@ $lang_imp = $lang_imp + array(
 	'Whether to show server online status' => 'Показывать статус серверов (онлайн/оффлайн)',
 	'Yes' => 'Да',
 );
+$lang_imp = $lang_imp + array(
+	'Import time per pass (seconds)' => 'Время одного прохода импорта (секунды)',
+	'How many seconds the item and NPC import keeps processing files before moving to the next page. Higher is faster, but must stay below the PHP and web server time limit (usually 30-60 s). Between 1 and 50.' => 'Сколько секунд импорт предметов и NPC обрабатывает файлы подряд, прежде чем перейти на следующую страницу. Чем больше, тем быстрее, но значение должно быть меньше лимита времени PHP и веб-сервера (обычно 30–60 с). От 1 до 50.',
+);
 ?>

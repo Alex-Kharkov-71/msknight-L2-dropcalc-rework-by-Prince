@@ -423,6 +423,20 @@ if ($evaluser)
 				die('Could not update settings table: ' . mysql_error());
 			}
 		}
+		if ($action == "importbatch")
+		{
+			$number = intval($number);
+			if ($number >= 50)
+			{	$number = 50;	}
+			if ($number < 1)
+			{	$number = 1;	}
+			$sql = "update knightsettings set import_batch_secs = '$number'";
+			$result = mysql_query($sql,$con);
+			if (!$result)
+			{
+				die('Could not update settings table: ' . mysql_error());
+			}
+		}
 		if ($action == "dropa")
 		{
 			$number = intval($number * 100);
@@ -835,6 +849,11 @@ if ($evaluser)
 		echo "<tr><form method=\"post\" action=\"settings2.php#block6\"><td class=\"dropmain\" valign=\"top\"><p class=\"left\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input name=\"action\" type=\"hidden\" value=\"tokenexp\">".xip_t('Token Expiry')."</td><td class=\"dropmain\" valign=\"top\">";
 		echo "<input type=\"text\" name=\"number\" maxlength=\"3\" size=\"3\" value=\"$db_tokenexp\">";
 		echo "</td><td class=\"dropmain\" valign=\"top\"><input value=\"<- Change\" type=\"submit\" class=\"bigbut2\"></p></td></form><td class=\"noborderback\" valign=\"top\"><p class=\"dropmainwhite\">".xip_t('Length of inactivity, in minutes, before the dropcalc times out the session.  Between 30 and 600 minutes.')."</p></td></tr>";
+
+		// Import time per pass (seconds)
+		echo "<tr><form method=\"post\" action=\"settings2.php#block6\"><td class=\"dropmain\" valign=\"top\"><p class=\"left\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input name=\"action\" type=\"hidden\" value=\"importbatch\">".xip_t('Import time per pass (seconds)')."</td><td class=\"dropmain\" valign=\"top\">";
+		echo "<input type=\"text\" name=\"number\" maxlength=\"2\" size=\"2\" value=\"$import_batch_secs\">";
+		echo "</td><td class=\"dropmain\" valign=\"top\"><input value=\"<- Change\" type=\"submit\" class=\"bigbut2\"></p></td></form><td class=\"noborderback\" valign=\"top\"><p class=\"dropmainwhite\">".xip_t('How many seconds the item and NPC import keeps processing files before moving to the next page. Higher is faster, but must stay below the PHP and web server time limit (usually 30-60 s). Between 1 and 50.')."</p></td></tr>";
 		
 		// Drop Chance Adena
 		echo "<tr><form method=\"post\" action=\"settings2.php#block6\"><td class=\"dropmain\" valign=\"top\"><p class=\"left\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input name=\"action\" type=\"hidden\" value=\"dropa\">".xip_t('Adena Drop Rate')."</td><td class=\"dropmain\" valign=\"top\">";

@@ -141,7 +141,7 @@ echo "<hr><p><strong>Checking Gameserver databases</strong></p><hr>";
 			'map_item_status', 'map_item_id', 'map_item_when', 'map_item_online', 'rec_item_status', 'rec_item_id',
 			'rec_item_when', 'rec_item_online', 'char_item_status', 'char_item_id', 'char_item_when', 'char_item_online',
 			'use_duplicate', 'hide_language', 'hide_server', 'hide_skin', 'user_change_server', 'user_change_skin', 'smtpdebug',
-			'force_default_skin', 'show_online', 'default_lang', 'show_map', 'map_nudge', 'showmobpict', 'allowpassreset', 'menushowchars',
+			'force_default_skin', 'import_batch_secs', 'show_online', 'default_lang', 'show_map', 'map_nudge', 'showmobpict', 'allowpassreset', 'menushowchars',
 			'smtpserver', 'smtpport', 'smtptimeout', 'smtpusername', 'smtppassword', 'smtplocalhost', 'emailcheck', 'gd_compress',
 			'minlenitem', 'minlenchar', 'minlenclan', 'minlenmobs', 'minlenacc', 'minlenloc', 'minlenrec', 'gd_on', 'gd_style', 'gd_srvon',
 			'whosonlinegmlow', 'show_char_time', 'show_detail_char_time', 'delay_whosonline', 'delay_chat', 'delay_logs', 'gmintopten', 'php_type',

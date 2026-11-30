@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS `knightsettings` (
   `guest_user_maps` int(1) NOT NULL DEFAULT 0,
   `low_graphic_allow` int(1) NOT NULL DEFAULT 0,
   `db_tokenexp` int(3) NOT NULL DEFAULT 60,
+  `import_batch_secs` int(2) NOT NULL DEFAULT 10,
   `sec_inc_gmlevel` int(3) NOT NULL DEFAULT 0,
   `sec_inc_admin` int(3) NOT NULL DEFAULT 0,
   `sec_giveandtake` int(3) NOT NULL DEFAULT 0,

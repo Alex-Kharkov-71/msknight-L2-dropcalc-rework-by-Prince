@@ -42,6 +42,19 @@ no charge is made for its use.  Use is at users risk.
 	$guest_user_maps = mysql_result($result_set,0,"guest_user_maps");
 	$low_graphic_allow = mysql_result($result_set,0,"low_graphic_allow");
 	$db_tokenexp = mysql_result($result_set,0,"db_tokenexp");
+	// Seconds one import pass may run before the page reloads (column added on first use for older installs).
+	if (empty($GLOBALS['dc_not_installed']))
+	{
+		$ibc = @mysql_query("show columns from knightsettings like 'import_batch_secs'", $con);
+		if ($ibc && mysql_num_rows($ibc) == 0)
+		{
+			@mysql_query("alter table knightsettings add column import_batch_secs int(2) not null default 10", $con);
+			$result_set = dc_read_settings($con, "knightsettings");
+		}
+	}
+	$import_batch_secs = (int) @mysql_result($result_set,0,"import_batch_secs");
+	if ($import_batch_secs < 1)
+	{	$import_batch_secs = 10;	}
 	$sec_inc_gmlevel = mysql_result($result_set,0,"sec_inc_gmlevel");
 	$sec_inc_admin = mysql_result($result_set,0,"sec_inc_admin");
 	$sec_giveandtake = mysql_result($result_set,0,"sec_giveandtake");

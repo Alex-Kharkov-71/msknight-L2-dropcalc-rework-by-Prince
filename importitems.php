@@ -176,6 +176,11 @@ if ($evaluser)
 		$is_custom = ($ia >= 1000);
 		$name = xip_rangeName($ia);
 		$file_loc = ($ia >= 1000) ? ($custom_files[$ia - 1000] ?? "") : $file_loc_a . $name . "00-" . $name . "99.xml";
+		echo "<p>" . xip_t('item_routine') . "</p>";
+		$import_batch_secs = isset($import_batch_secs) ? max(1, (int) $import_batch_secs) : 10;
+		$batch_t0 = microtime(true);
+		while (true)
+		{
 		// Skip ranges that have no XML file in one go (no page reload per empty range).
 		while (!file_exists($file_loc) && $next < $end)
 		{
@@ -183,7 +188,8 @@ if ($evaluser)
 			$name = xip_rangeName($ia);
 			$file_loc = ($ia >= 1000) ? ($custom_files[$ia - 1000] ?? "") : $file_loc_a . $name . "00-" . $name . "99.xml";
 		}
-		echo "<p>" . xip_t('item_routine') . "</p><p>" . xip_t('processing') . " - " . (($ia >= 1000) ? basename($file_loc) : $name . "00-" . $name . "99.xml") . "</p>";
+		$item_count = 0;
+		echo "<p>" . xip_t('processing') . " - " . (($ia >= 1000) ? basename($file_loc) : $name . "00-" . $name . "99.xml") . "</p>";
 		if (file_exists($file_loc))
 		{
 
@@ -262,14 +268,15 @@ if ($evaluser)
 			}
 			echo "<p>" . xip_t('items_imported', $item_count) . "</p>";
 			xip_stat_flush($con, 'items');
-			if ($next < $end)
-			{	echo "<META content=\"1;url=importitems.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&next=$next\" http-equiv=refresh >\n";	}
 		}
-		else
-		{
-			if ($next < $end)
-			{	echo "<META content=\"0;url=importitems.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&next=$next\" http-equiv=refresh >\n";	}
+		if ($next >= $end || (microtime(true) - $batch_t0) >= $import_batch_secs)
+		{	break;	}
+		$ia = $next; $next++; $is_custom = ($ia >= 1000);
+		$name = xip_rangeName($ia);
+		$file_loc = ($ia >= 1000) ? ($custom_files[$ia - 1000] ?? "") : $file_loc_a . $name . "00-" . $name . "99.xml";
 		}
+		if ($next < $end)
+		{	echo "<META content=\"1;url=importitems.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&next=$next\" http-equiv=refresh >\n";	}
 		if ($next >= $end)
 		{	echo "<p>" . xip_t('import_complete') . "</p>";
 			require_once(__DIR__ . '/xmlparse_common.php');

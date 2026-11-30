@@ -8,6 +8,7 @@ return array(
 	'guest_user_maps' => 0,
 	'low_graphic_allow' => 0,
 	'db_tokenexp' => 60,
+	'import_batch_secs' => 10,
 	'sec_inc_gmlevel' => 99,
 	'sec_inc_admin' => 100,
 	'sec_giveandtake' => 100,
