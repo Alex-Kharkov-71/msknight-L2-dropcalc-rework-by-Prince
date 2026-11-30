@@ -149,6 +149,7 @@ function map($points, $images_dir, $map_nudge, $map_num, $zones = [])
 		echo "</svg>";
 	}
 
+	$points = is_array($points) ? $points : array();
 	$num = count($points);
 	$i = 0;
 	while ($i < $num) 
