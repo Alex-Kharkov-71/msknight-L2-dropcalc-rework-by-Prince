@@ -105,6 +105,7 @@ if ($evaluser)
 		echo "<p>" . xip_t('npc_routine') . "</p>";
 		$import_batch_secs = isset($import_batch_secs) ? max(1, (int) $import_batch_secs) : 10;
 		$batch_t0 = microtime(true);
+		$batch_rows = array();
 		while (true)
 		{
 		// Skip ranges that have no XML file in one go (no page reload per empty range).
@@ -117,7 +118,7 @@ if ($evaluser)
 		$npc_count = 0;
 		$drop_count = 0;
 		$npc_count = 0; $drop_count = 0;
-		echo "<p>" . xip_t('processing') . " - " . (($ia >= 1000) ? basename($file_loc) : $name . "00-" . $name . "99.xml") . "</p>";
+		$row_name = ($ia >= 1000) ? basename($file_loc) : $name . "00-" . $name . "99.xml";
 
 		if (file_exists($file_loc))
 		{
@@ -216,7 +217,7 @@ if ($evaluser)
 					}
 				}
 			}
-			echo "<p>" . xip_t('npc_imported', $npc_count, $drop_count) . "</p>";
+			$batch_rows[] = array($row_name, $npc_count, $drop_count);
 			xip_stat_flush($con, 'npc');
 		}
 		if ($next >= $end || (microtime(true) - $batch_t0) >= $import_batch_secs)
@@ -225,6 +226,7 @@ if ($evaluser)
 		$name = xip_rangeName($ia);
 		$file_loc = ($ia >= 1000) ? ($custom_files[$ia - 1000] ?? "") : $file_loc_a . $name . "00-" . $name . "99.xml";
 		}
+		xip_batch_table($batch_rows, array(xip_t('File'), xip_t('NPCs'), xip_t('Drops')), $next * 100 / $end);
 		if ($next < $end)
 		{	echo "<META content=\"1;url=importnpc.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&next=$next\" http-equiv=refresh >\n";	}
 		if ($next >= $end)

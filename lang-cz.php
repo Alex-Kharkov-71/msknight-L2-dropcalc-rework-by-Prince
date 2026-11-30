@@ -288,4 +288,12 @@ $lang_imp = $lang_imp + array(
 	'Subclass' => 'Subclass',
 	'active' => 'aktivní',
 );
+$lang_imp = $lang_imp + array(
+	'File' => 'Soubor',
+	'Items' => 'Předměty',
+	'NPCs' => 'NPC',
+	'Drops' => 'Dropy',
+	'Progress' => 'Průběh',
+	'Total' => 'Celkem',
+);
 ?>

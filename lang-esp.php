@@ -287,4 +287,12 @@ $lang_imp = $lang_imp + array(
 	'Subclass' => 'Subclase',
 	'active' => 'activa',
 );
+$lang_imp = $lang_imp + array(
+	'File' => 'Archivo',
+	'Items' => 'Objetos',
+	'NPCs' => 'NPC',
+	'Drops' => 'Botines',
+	'Progress' => 'Progreso',
+	'Total' => 'Total',
+);
 ?>

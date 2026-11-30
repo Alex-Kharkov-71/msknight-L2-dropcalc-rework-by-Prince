@@ -185,6 +185,34 @@ function dc_item_comments($path)
 }
 
 // "Close" button under the output of every import popup; stays disabled while the page auto-continues to the next step (meta refresh).
+function xip_batch_table($rows, $heads, $pct)
+{
+	// One table per pass: a row per processed file, plus a total and the overall progress.
+	echo "<p>" . xip_t('Progress') . ": <b>" . (int) $pct . "%</b></p>";
+	if (!count($rows))
+	{	return;	}
+	echo "<table border=\"1\" cellpadding=\"3\" cellspacing=\"0\" style=\"border-collapse:collapse;margin:0 auto;font-size:12px\"><tr>";
+	foreach ($heads as $h)
+	{	echo "<th>" . htmlspecialchars($h) . "</th>";	}
+	echo "</tr>";
+	$tot = array();
+	foreach ($rows as $r)
+	{
+		echo "<tr><td align=\"left\">" . htmlspecialchars($r[0]) . "</td>";
+		for ($k = 1; $k < count($r); $k++)
+		{	echo "<td align=\"right\">" . (int) $r[$k] . "</td>"; $tot[$k] = (isset($tot[$k]) ? $tot[$k] : 0) + (int) $r[$k];	}
+		echo "</tr>";
+	}
+	if (count($rows) > 1)
+	{
+		echo "<tr><td><b>" . xip_t('Total') . "</b></td>";
+		for ($k = 1; $k < count($heads); $k++)
+		{	echo "<td align=\"right\"><b>" . (int) (isset($tot[$k]) ? $tot[$k] : 0) . "</b></td>";	}
+		echo "</tr>";
+	}
+	echo "</table>";
+}
+
 function xip_close_button()
 {
     $g = $GLOBALS;

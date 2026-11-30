@@ -288,4 +288,12 @@ $lang_imp = $lang_imp + array(
 	'Subclass' => 'Subklasse',
 	'active' => 'aktiv',
 );
+$lang_imp = $lang_imp + array(
+	'File' => 'Datei',
+	'Items' => 'Gegenstände',
+	'NPCs' => 'NPCs',
+	'Drops' => 'Drops',
+	'Progress' => 'Fortschritt',
+	'Total' => 'Gesamt',
+);
 ?>
