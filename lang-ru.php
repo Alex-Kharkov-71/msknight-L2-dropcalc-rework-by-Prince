@@ -546,4 +546,10 @@ $lang_imp = $lang_imp + array(
 	'Progress' => 'Прогресс',
 	'Total' => 'Итого',
 );
+$lang_imp = $lang_imp + array(
+'Download country database' => 'Скачать базу стран (DB-IP)',
+'Country database import' => 'Импорт базы IP → страна',
+'Download failed. Download dbip-country-lite.csv.gz from db-ip.com (IP to Country Lite, CSV), put it into the dropcalc folder and run this again.' => 'Не удалось скачать. Скачайте dbip-country-lite.csv.gz с db-ip.com (IP to Country Lite, CSV), положите в папку dropcalc и запустите снова.',
+'IPv4 ranges imported: %1$d (skipped: %2$d), countries: %3$d.' => 'Импортировано диапазонов IPv4: %1$d (пропущено: %2$d), стран: %3$d.',
+);
 ?>
