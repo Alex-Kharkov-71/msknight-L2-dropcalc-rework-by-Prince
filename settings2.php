@@ -716,14 +716,9 @@ if ($evaluser)
 		
 		// Time Zone
 		echo "<tr><form method=\"post\" action=\"settings2.php#block4\"><td class=\"dropmain\" valign=\"top\"><p class=\"left\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input name=\"action\" type=\"hidden\" value=\"timezone\">".xip_t('Time Zone')."</td><td class=\"dropmain\" valign=\"top\"><select name=\"number\">";
-		$i = -12;
-		while ($i < 13)
-		{	if ($auto_prune == $i)
-			{	echo "<option value=\"$i\" selected>$i</option>";	}
-			else
-			{	echo "<option value=\"$i\">$i</option>";	}
-			$i++;
-		}
+		$tzn = array(-12=>"Baker Island", -11=>"Samoa, Niue", -10=>"Hawaii", -9=>"Alaska", -8=>"Los Angeles, Vancouver", -7=>"Denver, Phoenix", -6=>"Chicago, Mexico City", -5=>"New York, Toronto, Lima", -4=>"Santiago, Caracas, Halifax", -3=>"Sao Paulo, Buenos Aires", -2=>"South Georgia", -1=>"Azores", 0=>"London, Lisbon, Reykjavik", 1=>"Berlin, Paris, Warsaw, Rome", 2=>"Kyiv, Athens, Helsinki, Cairo", 3=>"Moscow, Minsk, Istanbul, Riyadh", 4=>"Tbilisi, Baku, Yerevan, Dubai, Samara", 5=>"Tashkent, Karachi, Yekaterinburg", 6=>"Almaty, Dhaka, Omsk", 7=>"Bangkok, Jakarta, Novosibirsk", 8=>"Beijing, Singapore, Perth", 9=>"Tokyo, Seoul", 10=>"Sydney, Vladivostok", 11=>"Solomon Islands, Magadan", 12=>"Auckland, Fiji, Kamchatka");
+		foreach ($tzn as $tzv => $tzt)
+		{	echo "<option value=\"$tzv\"" . (($auto_prune == $tzv) ? " selected" : "") . ">UTC" . ($tzv >= 0 ? "+" : "") . "$tzv - $tzt</option>";	}
 		echo "</select></td><td class=\"dropmain\" valign=\"top\"><input value=\"<- Change\" type=\"submit\" class=\"bigbut2\"></p></td></form><td class=\"noborderback\" valign=\"top\"><p class=\"dropmainwhite\">".xip_t('The dropcalc needs to know the time difference from GMT.  As the dropcalc can be on a different server than the gameserver, taking the system time could prove to be wrong.')."</p></td></tr>";
 		
 		// Display country
