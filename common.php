@@ -1357,6 +1357,23 @@ function xip_act($on)
 	return $on ? ' disabled style="font-weight:bold;text-decoration:underline"' : '';
 }
 
+// Display name of a recipe: the name of the item it produces (falls back to the XML recipe name).
+function xip_recipe_title($con, $rec_item, $fallback)
+{
+	$rec_item = (int) $rec_item;
+	foreach (array('knightweapon', 'knightarmour', 'knightetcitem') as $t)
+	{
+		$r = @mysql_query("select name from $t where item_id = $rec_item", $con);
+		if ($r && mysql_num_rows($r) > 0)
+		{
+			$n = mysql_result($r, 0, "name");
+			if ($n !== null && $n !== '')
+			{	return $n;	}
+		}
+	}
+	return $fallback;
+}
+
 function xip_t($key)
 {
 	static $def = array(

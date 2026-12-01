@@ -1219,11 +1219,11 @@ if ($evaluser)
 		{
 			$s_id = mysql_result($result2,$i,"id");
 			$s_type = mysql_result($result2,$i,"type");
-			$sql = "select rec_name, level, chance, rec_id from knightrecch where xml_id = '$s_id'";
+			$sql = "select rec_name, rec_item, level, chance, rec_id from knightrecch where xml_id = '$s_id'";
 			$result3 = mysql_query($sql,$con);
 			if (mysql_num_rows($result3) > 0)
 			{
-				$s_name = mysql_result($result3,0,"rec_name");
+				$s_name = mysql_result($result3,0,"rec_name"); $s_name = xip_recipe_title($con, mysql_result($result3,0,"rec_item"), $s_name);
 				$s_chance = mysql_result($result3,0,"chance");
 				$s_level = mysql_result($result3,0,"level");
 				$rec_id = mysql_result($result3,0,"rec_id");
@@ -1239,7 +1239,7 @@ if ($evaluser)
 			if ($user_access_lvl >= $sec_inc_gmlevel)
 			{	echo "<td class=\"dropmain\">$s_id</td>";	}
 			echo "<td class=\"dropmain\">";
-			echo "<img src=\"" . $images_dir . "rec" . $s_level . ".gif\">";
+			echo "<img src=\"" . $images_dir . "rec" . min((int)$s_level, 6) . ".gif\">";
 
 			echo "</td><td class=\"dropmain\"><p class=\"dropmain\">";
 			if ($rec_id)
@@ -1274,11 +1274,11 @@ if ($evaluser)
 		{
 			$s_id = mysql_result($result2,$i,"id");
 			$s_type = mysql_result($result2,$i,"type");
-			$sql = "select rec_name, level, chance, rec_id from knightrecch where xml_id = '$s_id'";
+			$sql = "select rec_name, rec_item, level, chance, rec_id from knightrecch where xml_id = '$s_id'";
 			$result3 = mysql_query($sql,$con);
 			if (mysql_num_rows($result3) > 0)
 			{
-				$s_name = mysql_result($result3,0,"rec_name");
+				$s_name = mysql_result($result3,0,"rec_name"); $s_name = xip_recipe_title($con, mysql_result($result3,0,"rec_item"), $s_name);
 				$s_chance = mysql_result($result3,0,"chance");
 				$s_level = mysql_result($result3,0,"level");
 				$rec_id = mysql_result($result3,0,"rec_id");
@@ -1294,7 +1294,7 @@ if ($evaluser)
 			if ($user_access_lvl >= $sec_inc_gmlevel)
 			{	echo "<td class=\"dropmain\">$s_id</td>";	}
 			echo "<td class=\"dropmain\">";
-			echo "<img src=\"" . $images_dir . "rec" . $s_level . ".gif\">";
+			echo "<img src=\"" . $images_dir . "rec" . min((int)$s_level, 6) . ".gif\">";
 
 			echo "</td><td class=\"dropmain\"><p class=\"dropmain\">";
 			if ($rec_id)

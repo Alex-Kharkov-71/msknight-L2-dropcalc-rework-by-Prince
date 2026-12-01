@@ -66,6 +66,7 @@ global $max_rec_make;
 	$rec_makes = mysql_result($result,0,"makes");
 	$rec_multiply = mysql_result($result,0,"multiplier");
 	$rec_item = mysql_result($result,0,"rec_item");
+	$rec_name = xip_recipe_title($con, $rec_item, $rec_name);
 	$qty2 = $qty * $rec_multiply;
 	if ($time == 0)
 	{	
