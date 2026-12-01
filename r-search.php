@@ -100,10 +100,10 @@ if ($evaluser)
 			wrap_end($username, $token, $_GET, $_POST, $langval, $language_array, $top_ten, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $sec_inc_gmlevel, $sec_inc_admin, $refresh_timer, $refresh_string, $quality_level);
 			return 0;
 		}
-		$sql="select rec_name, rec_id, rec_item, level, makes, chance, multiplier, xml_id from knightrecch where rec_name like '%$itemname%' order by $orderby";
+		$sql="select rec_name, rec_id, rec_item, level, makes, chance, multiplier, xml_id, item_name from (select r.rec_name, r.rec_id, r.rec_item, r.level, r.makes, r.chance, r.multiplier, r.xml_id, coalesce(w.name, a.name, e.name, r.rec_name) as item_name from knightrecch r left join knightweapon w on w.item_id = r.rec_item left join knightarmour a on a.item_id = r.rec_item left join knightetcitem e on e.item_id = r.rec_item) t where item_name like '%$itemname%' or rec_name like '%$itemname%' order by ".str_replace('rec_name', 'item_name', $orderby);
 	}
 	else
-	{	$sql="select rec_name, rec_id, rec_item, level, makes, chance, multiplier, xml_id from knightrecch where rec_id = '$rec_id'";	}
+	{	$sql="select rec_name, rec_id, rec_item, level, makes, chance, multiplier, xml_id, item_name from (select r.rec_name, r.rec_id, r.rec_item, r.level, r.makes, r.chance, r.multiplier, r.xml_id, coalesce(w.name, a.name, e.name, r.rec_name) as item_name from knightrecch r left join knightweapon w on w.item_id = r.rec_item left join knightarmour a on a.item_id = r.rec_item left join knightetcitem e on e.item_id = r.rec_item) t where rec_id = '$rec_id'";	}
 	$result = mysql_query($sql,$con);
 	$count = mysql_num_rows($result);
 	if (!$count)
@@ -144,12 +144,13 @@ if ($evaluser)
 		$rec_chance = mysql_result($result,$i,"chance");
 		$rec_multiply = mysql_result($result,$i,"multiplier");
 		$rec_xml = mysql_result($result,$i,"xml_id");
-		echo "<tr><td class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></td><td class=\"dropmain\"><p class=\"left\"><strong>";
+		$rec_title = mysql_result($result,$i,"item_name");
+		echo "<tr><td class=\"dropmain\"><img src=\"" . $images_dir . "rec" . min((int)$rec_level, 6) . ".gif\"></td><td class=\"dropmain\"><p class=\"left\"><strong>";
 		if ($count == 1)
 		{	echo "<a href=\"i-search.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&itemid=$rec_makes\" class=\"dropmain\">";	}
 		else
 		{	echo "<a href=\"r-search.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&clan=&recid=$rec_id\" class=\"dropmain\">";	}
-		echo "$rec_name</a></strong></p></td><td class=\"dropmain\"><p class=\"dropmain\">$rec_chance%</p></td><td class=\"dropmain\"><p class=\"dropmain\">$rec_level</p></td>";
+		echo "$rec_title</a></strong></p></td><td class=\"dropmain\"><p class=\"dropmain\">$rec_chance%</p></td><td class=\"dropmain\"><p class=\"dropmain\">$rec_level</p></td>";
 		if ($count == 1)
 		{	echo "<td class=\"dropmain\"><p class=\"dropmain\">$rec_multiply</p></td>";	}
 		if ($user_rec_access)
