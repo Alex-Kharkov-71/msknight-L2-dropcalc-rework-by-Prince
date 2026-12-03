@@ -1,0 +1,60 @@
+# Public DropCalc demo: three containers in their own networks, nothing shared with the forum or the home network.
+#   web (nginx)  -- front + app
+#   php          -- app (internal network: no internet, no route anywhere else)
+#   db (MariaDB) -- app (internal), no published ports; loads initdb/ on first start
+# Usage: cd docker/demo && cp env.example .env && edit .env
+#        put the dump (demo_dump.sql.gz from anonymize_demo.py) into initdb/10_demo_dump.sql.gz
+#        docker compose up -d --build
+name: dropcalc-demo
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS}
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, DAC_OVERRIDE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    networks: [app]
+  php:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on: [db]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 100
+    volumes:
+      - ../../:/var/www/html:ro
+      - ./config.php:/etc/dropcalc/config.php:ro
+    networks: [app]
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on: [php]
+    read_only: true
+    tmpfs: [/tmp, /var/cache/nginx, /var/run]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID, NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    volumes:
+      - ../../:/var/www/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8081:80"            # your front nginx / TLS goes in front of this port
+    networks: [front, app]
+volumes:
+  dbdata:
+networks:
+  front:
+  app:
+    internal: true
