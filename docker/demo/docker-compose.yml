@@ -1,11 +1,9 @@
-# Public DropCalc demo: nginx + php-fpm only. The database stays on the host MariaDB (demo_* databases, anonymised).
-#   web (nginx)  -- front + app, 127.0.0.1:8081
-#   php          -- app only (internal network: no internet; its only way out is the host MariaDB at 172.30.20.1:3306)
+# Public DropCalc demo in ONE container (apache + php). The database stays on the host MariaDB (demo_* databases, anonymised).
 # Usage: cd docker/demo && docker compose up -d --build
 # Defaults are built in; to change the DB password etc. create .env from env.example (optional).
 name: dropcalc-demo
 services:
-  php:
+  web:
     build: .
     restart: unless-stopped
     environment:
@@ -17,35 +15,20 @@ services:
       DB_GAME2: ${DB_GAME2:-demo_l2s2}
       DB_GAME3: ${DB_GAME3:-demo_l2s3}
     read_only: true
-    tmpfs: [/tmp]
+    tmpfs: [/tmp, /var/run/apache2, /var/lock/apache2]
     cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]          # apache starts as root and then drops to www-data
     security_opt: [no-new-privileges:true]
-    mem_limit: 256m
-    pids_limit: 100
+    mem_limit: 320m
+    pids_limit: 150
     volumes:
       - ../../:/var/www/html:ro
       - ./config.php:/etc/dropcalc/config.php:ro
-    networks: [app]
-  web:
-    image: nginx:alpine
-    restart: unless-stopped
-    depends_on: [php]
-    read_only: true
-    tmpfs: [/tmp, /var/cache/nginx, /var/run]
-    cap_drop: [ALL]
-    cap_add: [CHOWN, SETUID, SETGID, NET_BIND_SERVICE]
-    security_opt: [no-new-privileges:true]
-    mem_limit: 64m
-    volumes:
-      - ../../:/var/www/html:ro
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     ports:
-      - "127.0.0.1:8081:80"            # the front nginx (TLS) proxies to this port
-    networks: [front, app]
+      - "127.0.0.1:8081:8080"          # the front nginx (TLS) proxies to this port
+    networks: [app]
 networks:
-  front:
   app:
-    internal: true
     ipam:
       config:
         - subnet: 172.30.20.0/24       # must not overlap br-forum (172.30.10.0/24) or the copy with real data

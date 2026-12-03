@@ -1,7 +1,8 @@
-# DropCalc public demo (Docker, nginx + php-fpm; database on the host)
+# DropCalc public demo (Docker, one container: apache + php; database on the host)
 
 1. Host MariaDB: add `172.30.20.1` to the listen addresses (like 172.30.10.1 for the forum), restart it
    (the demo network must exist first: `docker compose up -d` once, then restart MariaDB).
+   Recommended: `./egress-lock.sh` - the container then can reach nothing except the host MariaDB.
 2. `mariadb < demo_setup.sql` (set the password first). The user exists only for 172.30.20.% and sees only demo_* databases.
 3. Optional: `cp env.example .env` to change the password/DB names (defaults: user demo_ro, password change-me, as in demo_setup.sql).
 4. `docker compose up -d --build`; the front nginx proxies to 127.0.0.1:8081.
