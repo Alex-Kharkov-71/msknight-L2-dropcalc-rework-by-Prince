@@ -7,7 +7,7 @@
 2. `mariadb < demo_setup.sql` (set the password first). The user exists only for 172.30.20.% and sees only demo_* databases.
 3. Optional: `cp env.example .env` to change the password/DB names (defaults: user demo_ro, password change-me, as in demo_setup.sql).
 4. `docker compose up -d --build`; the front nginx proxies to 127.0.0.1:8081.
-5. Check: `docker compose exec php php -r 'var_dump((bool)mysqli_connect("172.30.20.1", getenv("DB_USER"), getenv("DB_PASS"), getenv("DB_GAME1")));'`
+5. Check: `docker compose exec web php -r 'var_dump((bool)mysqli_connect("172.30.20.1", getenv("DB_USER"), getenv("DB_PASS"), getenv("DB_GAME1")));'`
 
 The copy with real data must live in ANOTHER network/subnet with its own DB user; never give it or its network access to demo_*.
 Update: `git pull && docker compose restart php`.
