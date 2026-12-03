@@ -1,0 +1,11 @@
+# Add to /etc/nftables.conf, chain input, next to the "Forum container -> MariaDB" rule:
+
+       # DropCalc demo container -> MariaDB
+       iifname "br-demo" ip saddr 172.30.20.2 ip daddr 172.30.20.1 tcp dport 3306 accept
+
+# Nothing is needed in chain forward: with "policy drop" and no accept rules for br-demo the container has no internet and
+# cannot reach other bridges (br-forum, the real-data DropCalc). The front nginx reaches it through 127.0.0.1:8081 (output chain, policy accept).
+#
+# Apply:  nft -c -f /etc/nftables.conf && systemctl reload nftables
+# Note: "flush ruleset" in that file also removes Docker's own rules, so restart docker afterwards: systemctl restart docker
+#       (containers with restart: unless-stopped come back by themselves).

@@ -26,9 +26,13 @@ services:
       - ./config.php:/etc/dropcalc/config.php:ro
     ports:
       - "127.0.0.1:8081:8080"          # the front nginx (TLS) proxies to this port
-    networks: [app]
+    networks:
+      app:
+        ipv4_address: 172.30.20.2
 networks:
   app:
+    driver_opts:
+      com.docker.network.bridge.name: br-demo   # fixed bridge name for the nftables rule
     ipam:
       config:
         - subnet: 172.30.20.0/24       # must not overlap br-forum (172.30.10.0/24) or the copy with real data
