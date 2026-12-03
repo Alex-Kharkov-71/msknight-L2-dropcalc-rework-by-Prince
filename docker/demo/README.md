@@ -3,7 +3,7 @@
 1. Host MariaDB: add `172.30.20.1` to the listen addresses (like 172.30.10.1 for the forum), restart it
    (the demo network must exist first: `docker compose up -d` once, then restart MariaDB).
 2. `mariadb < demo_setup.sql` (set the password first). The user exists only for 172.30.20.% and sees only demo_* databases.
-3. `cp env.example .env`, put the same password into it.
+3. Optional: `cp env.example .env` to change the password/DB names (defaults: user demo_ro, password change-me, as in demo_setup.sql).
 4. `docker compose up -d --build`; the front nginx proxies to 127.0.0.1:8081.
 5. Check: `docker compose exec php php -r 'var_dump((bool)mysqli_connect("172.30.20.1", getenv("DB_USER"), getenv("DB_PASS"), getenv("DB_GAME1")));'`
 

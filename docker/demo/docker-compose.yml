@@ -1,13 +1,21 @@
 # Public DropCalc demo: nginx + php-fpm only. The database stays on the host MariaDB (demo_* databases, anonymised).
 #   web (nginx)  -- front + app, 127.0.0.1:8081
 #   php          -- app only (internal network: no internet; its only way out is the host MariaDB at 172.30.20.1:3306)
-# Usage: cd docker/demo && cp env.example .env && edit .env && docker compose up -d --build
+# Usage: cd docker/demo && docker compose up -d --build
+# Defaults are built in; to change the DB password etc. create .env from env.example (optional).
 name: dropcalc-demo
 services:
   php:
     build: .
     restart: unless-stopped
-    env_file: .env
+    environment:
+      DB_HOST: ${DB_HOST:-172.30.20.1}
+      DB_USER: ${DB_USER:-demo_ro}
+      DB_PASS: ${DB_PASS:-change-me}
+      DB_LOGIN: ${DB_LOGIN:-demo_l2login}
+      DB_GAME1: ${DB_GAME1:-demo_l2s1}
+      DB_GAME2: ${DB_GAME2:-demo_l2s2}
+      DB_GAME3: ${DB_GAME3:-demo_l2s3}
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]
