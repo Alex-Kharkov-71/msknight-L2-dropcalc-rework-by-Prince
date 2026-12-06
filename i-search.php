@@ -460,7 +460,7 @@ if ($evaluser)
 						{	$i_npcid = mysql_result($result3,0,"npc_id");	}
 						else
 						{	$i_npcid = "CUST";	}
-						if (($i_npcid <> "gm") && ($i_npcid <> "CUST"))
+						if (($i_npcid <> "gm") && ($i_npcid <> "CUST") && xip_npc_exists($con, $i_npcid))
 						{
 							$sql = "select name from knightnpc where id = $i_npcid";
 							$result6 = mysql_query($sql,$con);
@@ -502,6 +502,43 @@ if ($evaluser)
 				}
 			} 
 			
+			// Exchange shops (multisell): who sells this item and what it costs.
+			$rms = mysql_query("select npc_id, qty, price, ingredients from knightmultisell where item_id = $itemid order by price limit 60", $con);
+			if ($rms && mysql_num_rows($rms))
+			{
+				echo "<center><table border=\"0\" cellpadding=\"3\" cellspacing=\"0\" class=\"dropmain\"><tr class=\"thead\"><td colspan=\"4\" class=\"drophead\"><p class=\"dropmain\">" . xip_t('EXCHANGE SHOPS') . "</p></td></tr><tr class=\"thead\">";
+				echo "<td width=\"180\" class=\"drophead\"><p class=\"dropmain\">Trader Name</p></td><td width=\"180\" class=\"drophead\"><p class=\"dropmain\">Shop Area</p></td><td width=\"70\" class=\"drophead\"><p class=\"left\">Price</p></td><td class=\"drophead\"><p class=\"dropmain\">" . xip_t('Items required') . "</p></td></tr>";
+				while ($rm = mysql_fetch_assoc($rms))
+				{
+					$m_npc = (int) $rm['npc_id'];
+					$m_trader = $lang_unknown;
+					$m_area = $lang_unknown;
+					if ($m_npc > 0)
+					{
+						$rn = mysql_query("select name from knightnpc where id = $m_npc", $con);
+						if ($rn && mysql_num_rows($rn))
+						{	$m_trader = mysql_result($rn, 0, "name");	}
+						$m_area = shop_loc($m_npc, $db_location, $db_user, $db_psswd, $db_l2jdb, $lang_unknown);
+					}
+					$m_price = ($rm['price'] === null) ? '-' : comaise($rm['price']);
+					$m_ing = array();
+					foreach (explode(',', $rm['ingredients']) as $pair)
+					{
+						$pp = explode('x', $pair);
+						if (count($pp) != 2) continue;
+						$rin = mysql_query("select name from knightetcitem where item_id = " . (int) $pp[0] . " union select name from knightweapon where item_id = " . (int) $pp[0] . " union select name from knightarmour where item_id = " . (int) $pp[0], $con);
+						$m_ing[] = (($rin && mysql_num_rows($rin)) ? mysql_result($rin, 0, "name") : $pp[0]) . ' x' . comaise($pp[1]);
+					}
+					echo "<tr><td class=\"dropmain\"><p class=\"dropmain\"><strong class=\"dropmain\">";
+					if ($m_npc > 0)
+					{	echo "<a href=\"m-search.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&monsterid=$m_npc\" class=\"dropmain\">$m_trader</a>";	}
+					else
+					{	echo $m_trader;	}
+					echo "</strong></p></td><td class=\"dropmain\"><p class=\"dropmain\">$m_area</p></td><td class=\"dropmain\"><p class=\"right\">$m_price</p></td><td class=\"dropmain\"><p class=\"left\">" . implode(', ', $m_ing) . "</p></td></tr>";
+				}
+				echo "</table></center>";
+			}
+
 			$result5 = mysql_query("show table status like 'knightquestrun'",$con);
 			while ($r_array = mysql_fetch_assoc($result5))
 			{

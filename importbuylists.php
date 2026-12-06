@@ -64,6 +64,10 @@ if ($evaluser)
 			`shop_id` INT, `item_id` INT, `price` BIGINT DEFAULT NULL,
 			KEY `shop_id` (`shop_id`), KEY `item_id` (`item_id`))", $con);
 		mysql_query("truncate table knightbuylist", $con);
+		mysql_query("CREATE TABLE IF NOT EXISTS `knightmultisell` (
+			`list_id` INT, `npc_id` INT, `item_id` INT, `qty` BIGINT, `price` BIGINT DEFAULT NULL, `ingredients` VARCHAR(400),
+			KEY `item_id` (`item_id`), KEY `npc_id` (`npc_id`))", $con);
+		mysql_query("truncate table knightmultisell", $con);
 		xip_stat_reset($con, 'buylists');
 
 		$dir = $server_dir . 'data' . $svr_dir_delimit . 'buylists' . $svr_dir_delimit;
@@ -75,6 +79,7 @@ if ($evaluser)
 		// Shops without <npcs> in their file are opened from NPC dialogs ("Buy <id>").
 		// html file name = NPC id (13128.htm, 30001-1.htm), so we can learn which NPC sells which buylist.
 		$html_map = array();
+		$ms_map = array();
 		$html_dir = $server_dir . 'data' . $svr_dir_delimit . 'html';
 		$html_ci = xip_findDirCI($server_dir . 'data', 'html');
 		if ($html_ci !== '') { $html_dir = $html_ci; }
@@ -88,6 +93,11 @@ if ($evaluser)
 				$npcFromHtml = (int) $mn[1];
 				$txt = @file_get_contents($hf->getPathname());
 				if ($txt === false) continue;
+				if (preg_match_all('/Multisell\s+(\d+)/i', $txt, $mm))
+				{
+					foreach ($mm[1] as $mid)
+					{	$ms_map[(int) $mid][$npcFromHtml] = $npcFromHtml;	}
+				}
 				if (preg_match_all('/Buy\s+(\d+)/i', $txt, $mb))
 				{
 					foreach ($mb[1] as $bid)
@@ -123,6 +133,41 @@ if ($evaluser)
 				}
 			}
 		}
+		// Multisell lists (exchange shops: "Items required"): data/multisell. NPC from <npcs> or from the dialogs ("Multisell <id>").
+		$ms_dir = xip_findDirCI($server_dir . 'data', 'multisell');
+		$ms_files = ($ms_dir !== '') ? xip_listXmlFiles($ms_dir) : array();
+		$ms_count = 0;
+		foreach ($ms_files as $path)
+		{
+			$xml = xip_loadXml($path);
+			if (!$xml) continue;
+			$lid = (int) basename($path, '.xml');
+			$npcIds = [];
+			foreach ($xml->npcs->npc ?? [] as $npc)
+			{	$npcIds[] = (int) $npc;	}
+			if (empty($npcIds))
+			{	$npcIds = !empty($ms_map[$lid]) ? array_values($ms_map[$lid]) : array(0);	}
+			foreach ($xml->item as $item)
+			{
+				$price = null; $ing = array();
+				foreach ($item->ingredient ?? [] as $in)
+				{
+					if ((int) $in['id'] == 57)
+					{	$price = (int) $in['count'];	}
+					$ing[] = (int) $in['id'] . 'x' . (int) $in['count'];
+				}
+				$ing_txt = mysql_real_escape_string(implode(',', $ing), $con);
+				foreach ($item->production ?? [] as $pr)
+				{
+					foreach ($npcIds as $shopId)
+					{
+						xip_q("insert into knightmultisell (list_id,npc_id,item_id,qty,price,ingredients) values ($lid, $shopId, " . (int) $pr['id'] . ", " . (int) ($pr['count'] ?? 1) . ", " . ($price === null ? 'NULL' : $price) . ", '$ing_txt')", $con);
+						$ms_count++;
+					}
+				}
+			}
+		}
+		echo "<p>" . xip_t('Multisell rows imported: %1$d (files: %2$d)', $ms_count, count($ms_files)) . "</p>";
 		echo "<p>" . xip_t('Buylists folder: %1$s', $dir) . "</p>";
 		echo "<p>" . xip_t('shops_html', $from_html) . "</p><p>" . xip_t('shops', $count, count($files)) . "</p>";
 		xip_stat_flush($con, 'buylists');

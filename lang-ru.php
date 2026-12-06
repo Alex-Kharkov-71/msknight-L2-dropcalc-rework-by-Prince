@@ -555,4 +555,11 @@ $lang_imp = $lang_imp + array(
 $lang_imp = $lang_imp + array(
 'Buylists folder: %1$s' => 'Папка с магазинами: %1$s',
 );
+$lang_imp = $lang_imp + array(
+'Multisell rows imported: %1$d (files: %2$d)' => 'Строк обменных магазинов (multisell): %1$d (файлов: %2$d)',
+);
+$lang_imp = $lang_imp + array(
+'EXCHANGE SHOPS' => 'ОБМЕННЫЕ МАГАЗИНЫ',
+'Items required' => 'Требуется',
+);
 ?>

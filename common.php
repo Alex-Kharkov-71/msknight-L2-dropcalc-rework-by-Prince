@@ -1374,6 +1374,12 @@ function xip_recipe_title($con, $rec_item, $fallback)
 	return $fallback;
 }
 
+function xip_npc_exists($con, $npc_id)
+{
+	$r = @mysql_query("select 1 from knightnpc where id = " . (int) $npc_id . " limit 1", $con);
+	return ($r && mysql_num_rows($r) > 0);
+}
+
 function xip_t($key)
 {
 	static $def = array(
