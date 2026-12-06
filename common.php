@@ -1380,6 +1380,14 @@ function xip_npc_exists($con, $npc_id)
 	return ($r && mysql_num_rows($r) > 0);
 }
 
+// Name of an item by id (weapon / armour / etc), or the id itself when unknown.
+function xip_item_name($con, $item_id)
+{
+	$id = (int) $item_id;
+	$r = @mysql_query("select name from knightweapon where item_id = $id union select name from knightarmour where item_id = $id union select name from knightetcitem where item_id = $id limit 1", $con);
+	return ($r && mysql_num_rows($r)) ? mysql_result($r, 0, "name") : (string) $id;
+}
+
 function xip_t($key)
 {
 	static $def = array(

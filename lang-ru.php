@@ -568,4 +568,9 @@ $lang_imp = $lang_imp + array(
 'Multisell (Adena)' => 'Мультиселл (за Adena)',
 'Exchange' => 'Обмен',
 );
+$lang_imp = $lang_imp + array(
+'Show shop' => 'Показать магазин',
+'Hide shop' => 'Скрыть магазин',
+'Item' => 'Предмет',
+);
 ?>

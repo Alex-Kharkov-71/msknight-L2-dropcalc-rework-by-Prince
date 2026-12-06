@@ -381,6 +381,42 @@ if ($evaluser)
 			echo "</table></center>";
 		}
 		
+		// Shop of this NPC (regular buylist and multisell): "Show shop" button + list of what it sells.
+		$showshop = (int) input_check($_REQUEST['showshop'],0);
+		$rsh = mysql_query("select (select count(*) from knightbuylist where shop_id = $mob_id) as a, (select count(*) from knightmultisell where npc_id = $mob_id) as b", $con);
+		if ($rsh && mysql_num_rows($rsh) && (mysql_result($rsh,0,"a") + mysql_result($rsh,0,"b") > 0))
+		{
+			echo "<center><table class=\"blanktab\" cellpadding=\"5\"><tr><td class=\"noborder\"><form method=\"post\" action=\"m-search.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input name=\"monsterid\" type=\"hidden\" value=\"$mob_id\"><input name=\"itemname\" type=\"hidden\" value=\"$itemname\"><input name=\"adminshow\" type=\"hidden\" value=\"$monsadmshow\"><input name=\"detreq\" type=\"hidden\" value=\"$monsdetreq\"><input name=\"detshow\" type=\"hidden\" value=\"$monsdetshow\"><input name=\"showshop\" type=\"hidden\" value=\"" . ($showshop ? 0 : 1) . "\"><input value=\"- " . ($showshop ? xip_t('Hide shop') : xip_t('Show shop')) . " -\" type=\"submit\" class=\"bigbut2\"></form></td></tr></table></center>";
+			if ($showshop)
+			{
+				echo "<center><table border=\"0\" cellpadding=\"3\" cellspacing=\"0\" class=\"dropmain\"><tr class=\"thead\"><td class=\"drophead\"><p class=\"dropmain\">" . xip_t('Item') . "</p></td><td class=\"drophead\"><p class=\"dropmain\">Price</p></td><td class=\"drophead\"><p class=\"dropmain\">" . xip_t('Items required') . "</p></td></tr>";
+				$rb = mysql_query("select item_id, price from knightbuylist where shop_id = $mob_id order by item_id limit 400", $con);
+				while ($rb && ($rw = mysql_fetch_assoc($rb)))
+				{
+					$sp = $rw['price'];
+					if ($sp === null || $sp <= 0)
+					{
+						$rp = mysql_query("select price from knightweapon where item_id = " . (int) $rw['item_id'] . " union select price from knightarmour where item_id = " . (int) $rw['item_id'] . " union select price from knightetcitem where item_id = " . (int) $rw['item_id'] . " limit 1", $con);
+						$sp = ($rp && mysql_num_rows($rp)) ? mysql_result($rp,0,"price") : 0;
+					}
+					echo "<tr><td class=\"dropmain\"><p class=\"left\"><a href=\"i-search.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&itemid=" . (int) $rw['item_id'] . "\" class=\"dropmain\">" . xip_item_name($con, $rw['item_id']) . "</a></p></td><td class=\"dropmain\"><p class=\"right\">" . comaise($sp) . "</p></td><td class=\"dropmain\">&nbsp;</td></tr>";
+				}
+				$rmm = mysql_query("select item_id, qty, price, ingredients from knightmultisell where npc_id = $mob_id order by list_id, item_id limit 600", $con);
+				while ($rmm && ($rw = mysql_fetch_assoc($rmm)))
+				{
+					$ing = array();
+					foreach (explode(',', $rw['ingredients']) as $pair)
+					{
+						$pp = explode('x', $pair);
+						if (count($pp) == 2)
+						{	$ing[] = xip_item_name($con, $pp[0]) . ' x' . comaise($pp[1]);	}
+					}
+					echo "<tr><td class=\"dropmain\"><p class=\"left\"><a href=\"i-search.php?username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&itemid=" . (int) $rw['item_id'] . "\" class=\"dropmain\">" . xip_item_name($con, $rw['item_id']) . ($rw['qty'] > 1 ? ' x' . comaise($rw['qty']) : '') . "</a></p></td><td class=\"dropmain\"><p class=\"right\">" . ($rw['price'] === null ? '-' : comaise($rw['price'])) . "</p></td><td class=\"dropmain\"><p class=\"left\">" . implode(', ', $ing) . "</p></td></tr>";
+				}
+				echo "</table></center>";
+			}
+		}
+
 		// Now go through all the items that the mob drops or spwans and add them to an array.
 		// PHP8/L2JMobius fix: droplist/custom_droplist bolshe ne sushestvuyut,
 		// chitaem knightdroplist (importnpc.php). group_chance - novoe pole.
