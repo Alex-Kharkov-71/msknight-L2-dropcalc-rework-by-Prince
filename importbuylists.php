@@ -67,6 +67,8 @@ if ($evaluser)
 		xip_stat_reset($con, 'buylists');
 
 		$dir = $server_dir . 'data' . $svr_dir_delimit . 'buylists' . $svr_dir_delimit;
+		$dir_ci = xip_findDirCI($server_dir . 'data', 'buylists');
+		if ($dir_ci !== '') { $dir = $dir_ci; }
 		$files = xip_listXmlFiles($dir);
 		$count = 0;
 
@@ -74,6 +76,8 @@ if ($evaluser)
 		// html file name = NPC id (13128.htm, 30001-1.htm), so we can learn which NPC sells which buylist.
 		$html_map = array();
 		$html_dir = $server_dir . 'data' . $svr_dir_delimit . 'html';
+		$html_ci = xip_findDirCI($server_dir . 'data', 'html');
+		if ($html_ci !== '') { $html_dir = $html_ci; }
 		if (is_dir($html_dir))
 		{
 			$it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($html_dir, FilesystemIterator::SKIP_DOTS));
@@ -119,6 +123,7 @@ if ($evaluser)
 				}
 			}
 		}
+		echo "<p>" . xip_t('Buylists folder: %1$s', $dir) . "</p>";
 		echo "<p>" . xip_t('shops_html', $from_html) . "</p><p>" . xip_t('shops', $count, count($files)) . "</p>";
 		xip_stat_flush($con, 'buylists');
 		xip_stat_report($con, 'buylists');

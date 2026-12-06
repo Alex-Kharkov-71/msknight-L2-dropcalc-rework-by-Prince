@@ -42,6 +42,24 @@ function xip_loadXml(string $path): ?SimpleXMLElement
     return $xml === false ? null : $xml;
 }
 
+/** Find a sub-folder of $base by name ignoring case (BuyLists / buylists), also one level deeper. Returns the path with a trailing slash or ''. */
+function xip_findDirCI(string $base, string $name): string
+{
+	$base = rtrim($base, '/\\');
+	if (!is_dir($base)) return '';
+	$want = strtolower($name);
+	foreach (@scandir($base) ?: [] as $e) {
+		if ($e !== '.' && $e !== '..' && strtolower($e) === $want && is_dir($base . '/' . $e)) return $base . '/' . $e . '/';
+	}
+	foreach (@scandir($base) ?: [] as $e) {
+		if ($e === '.' || $e === '..' || !is_dir($base . '/' . $e)) continue;
+		foreach (@scandir($base . '/' . $e) ?: [] as $e2) {
+			if ($e2 !== '.' && $e2 !== '..' && strtolower($e2) === $want && is_dir($base . '/' . $e . '/' . $e2)) return $base . '/' . $e . '/' . $e2 . '/';
+		}
+	}
+	return '';
+}
+
 function xip_listXmlFiles(string $dir): array
 {
     if (!is_dir($dir)) return [];
