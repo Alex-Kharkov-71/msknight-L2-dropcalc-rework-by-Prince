@@ -75,6 +75,7 @@ if ($evaluser)
 		if ($dir_ci !== '') { $dir = $dir_ci; }
 		$files = xip_listXmlFiles($dir);
 		$count = 0;
+		$bl_buf = array();
 
 		// Shops without <npcs> in their file are opened from NPC dialogs ("Buy <id>").
 		// html file name = NPC id (13128.htm, 30001-1.htm), so we can learn which NPC sells which buylist.
@@ -128,15 +129,20 @@ if ($evaluser)
 				$price = isset($item['price']) ? (int) $item['price'] : null;
 				foreach ($npcIds as $shopId)
 				{
-					xip_q("insert into knightbuylist (shop_id,item_id,price) values ($shopId, $itemId, " . ($price===null?'NULL':$price) . ")", $con);
+					$bl_buf[] = "($shopId, $itemId, " . ($price===null?'NULL':$price) . ")";
 					$count++;
+					if (count($bl_buf) >= 500)
+					{	xip_q("insert into knightbuylist (shop_id,item_id,price) values " . implode(',', $bl_buf), $con);	$bl_buf = array();	}
 				}
 			}
 		}
+		if (count($bl_buf))
+		{	xip_q("insert into knightbuylist (shop_id,item_id,price) values " . implode(',', $bl_buf), $con);	$bl_buf = array();	}
 		// Multisell lists (exchange shops: "Items required"): data/multisell. NPC from <npcs> or from the dialogs ("Multisell <id>").
 		$ms_dir = xip_findDirCI($server_dir . 'data', 'multisell');
 		$ms_files = ($ms_dir !== '') ? xip_listXmlFiles($ms_dir) : array();
 		$ms_count = 0;
+		$ms_buf = array();
 		foreach ($ms_files as $path)
 		{
 			$xml = xip_loadXml($path);
@@ -161,12 +167,16 @@ if ($evaluser)
 				{
 					foreach ($npcIds as $shopId)
 					{
-						xip_q("insert into knightmultisell (list_id,npc_id,item_id,qty,price,ingredients) values ($lid, $shopId, " . (int) $pr['id'] . ", " . (int) ($pr['count'] ?? 1) . ", " . ($price === null ? 'NULL' : $price) . ", '$ing_txt')", $con);
+						$ms_buf[] = "($lid, $shopId, " . (int) $pr['id'] . ", " . (int) ($pr['count'] ?? 1) . ", " . ($price === null ? 'NULL' : $price) . ", '$ing_txt')";
 						$ms_count++;
+						if (count($ms_buf) >= 500)
+						{	xip_q("insert into knightmultisell (list_id,npc_id,item_id,qty,price,ingredients) values " . implode(',', $ms_buf), $con);	$ms_buf = array();	}
 					}
 				}
 			}
 		}
+		if (count($ms_buf))
+		{	xip_q("insert into knightmultisell (list_id,npc_id,item_id,qty,price,ingredients) values " . implode(',', $ms_buf), $con);	$ms_buf = array();	}
 		echo "<p>" . xip_t('Multisell rows imported: %1$d (files: %2$d)', $ms_count, count($ms_files)) . "</p>";
 		echo "<p>" . xip_t('Buylists folder: %1$s', $dir) . "</p>";
 		echo "<p>" . xip_t('shops_html', $from_html) . "</p><p>" . xip_t('shops', $count, count($files)) . "</p>";
