@@ -562,4 +562,10 @@ $lang_imp = $lang_imp + array(
 'EXCHANGE SHOPS' => 'ОБМЕННЫЕ МАГАЗИНЫ',
 'Items required' => 'Требуется',
 );
+$lang_imp = $lang_imp + array(
+'Show all' => 'Все',
+'Regular shops' => 'Обычные магазины',
+'Multisell (Adena)' => 'Мультиселл (за Adena)',
+'Exchange' => 'Обмен',
+);
 ?>

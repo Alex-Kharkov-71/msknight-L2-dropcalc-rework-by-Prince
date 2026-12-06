@@ -435,7 +435,21 @@ if ($evaluser)
 		{
 			// PHP8/L2JMobius fix: merchant_buylists/merchant_shopids nyet - knightbuylist
 			// (importbuylists.php): shop_id v nyom - eto id NPC-torgovtsa. price NULL = tsena predmeta.
-			$sql = "select price, shop_id from knightbuylist where item_id = $itemid order by price";
+			// View buttons: all / regular shops / multisell for Adena / exchange (like spawned / non-spawned for monsters).
+			$shopview = (int) input_check($_REQUEST['shopview'],0);
+			$ms_buy = "(ingredients like '57x%' and ingredients not like '%,%')";
+			$rc = mysql_query("select (select count(*) from knightbuylist where item_id = $itemid) as a, (select count(*) from knightmultisell where item_id = $itemid and $ms_buy) as b, (select count(*) from knightmultisell where item_id = $itemid and not $ms_buy) as c", $con);
+			if ($rc && mysql_num_rows($rc) && (mysql_result($rc,0,"a") + mysql_result($rc,0,"b") + mysql_result($rc,0,"c") > 0))
+			{
+				$sv_btn = array(0 => xip_t('Show all'), 1 => xip_t('Regular shops'), 2 => xip_t('Multisell (Adena)'), 3 => xip_t('Exchange'));
+				echo "<center><table class=\"blanktab\" cellpadding=\"5\"><tr>";
+				foreach ($sv_btn as $sv_k => $sv_t)
+				{
+					echo "<td class=\"noborder\"><form method=\"post\" action=\"i-search.php\"><input name=\"username\" type=\"hidden\" value=\"$username\"><input name=\"token\" type=\"hidden\" value=\"$token\"><input name=\"langval\" type=\"hidden\" value=\"$langval\"><input name=\"server_id\" value=\"$server_id\" type=\"hidden\"><input name=\"skin_id\" value=\"$skin_id\" type=\"hidden\"><input name=\"itemid\" type=\"hidden\" value=\"$itemid\"><input name=\"itemname\" type=\"hidden\" value=\"$itemname\"><input name=\"adminshow\" type=\"hidden\" value=\"$adminshow\"><input name=\"shopview\" type=\"hidden\" value=\"$sv_k\"><input value=\"- $sv_t -\" type=\"submit\" class=\"bigbut2\"" . xip_act($shopview == $sv_k) . "></form></td>";
+				}
+				echo "</tr></table></center>";
+			}
+			$sql = "select price, shop_id from knightbuylist where item_id = $itemid" . (($shopview == 2 || $shopview == 3) ? " and 1 = 0" : "") . " order by price";
 			$result2 = mysql_query($sql,$con);
 			$count_r = mysql_num_rows($result2);
 			$shop_shown = 0;
@@ -503,7 +517,8 @@ if ($evaluser)
 			} 
 			
 			// Exchange shops (multisell): who sells this item and what it costs.
-			$rms = mysql_query("select npc_id, qty, price, ingredients from knightmultisell where item_id = $itemid order by price limit 60", $con);
+			$ms_where = ($shopview == 1) ? "and 1 = 0" : (($shopview == 2) ? "and $ms_buy" : (($shopview == 3) ? "and not $ms_buy" : ""));
+			$rms = mysql_query("select npc_id, qty, price, ingredients from knightmultisell where item_id = $itemid $ms_where order by price limit 60", $con);
 			if ($rms && mysql_num_rows($rms))
 			{
 				echo "<center><table border=\"0\" cellpadding=\"3\" cellspacing=\"0\" class=\"dropmain\"><tr class=\"thead\"><td colspan=\"4\" class=\"drophead\"><p class=\"dropmain\">" . xip_t('EXCHANGE SHOPS') . "</p></td></tr><tr class=\"thead\">";
