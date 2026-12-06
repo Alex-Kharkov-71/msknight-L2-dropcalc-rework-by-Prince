@@ -108,7 +108,7 @@ function xip_q($sql, $con)
     if (preg_match('/^\s*(?:insert|replace)\s+(?:ignore\s+)?into\s+`?(\w+)`?/i', $sql, $m)) { $tbl = $m[1]; }
     $r = mysql_query($sql, $con);
     if ($r) {
-        $xip_ok[$tbl] = ($xip_ok[$tbl] ?? 0) + 1;
+        $xip_ok[$tbl] = ($xip_ok[$tbl] ?? 0) + ($tbl !== 'other' ? max(1, (int) @mysql_affected_rows($con)) : 1);   // multi-row inserts count rows
     } else {
         $xip_err[$tbl] = ($xip_err[$tbl] ?? 0) + 1;
         $text = (string) mysql_error() . ' | ' . substr(preg_replace('/\s+/', ' ', $sql), 0, 140);
