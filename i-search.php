@@ -436,12 +436,14 @@ if ($evaluser)
 			// PHP8/L2JMobius fix: merchant_buylists/merchant_shopids nyet - knightbuylist
 			// (importbuylists.php): shop_id v nyom - eto id NPC-torgovtsa. price NULL = tsena predmeta.
 			// View buttons: all / regular shops / multisell for Adena / exchange (like spawned / non-spawned for monsters).
-			$shopview = (int) input_check($_REQUEST['shopview'],0);
+			$shopview = (isset($_REQUEST['shopview']) && $_REQUEST['shopview'] !== '') ? (int) input_check($_REQUEST['shopview'],0) : -1;   // -1: not chosen yet -> first non-empty of regular / multisell / exchange
 			$ms_buy = "(ingredients like '57x%' and ingredients not like '%,%')";
 			$rc = mysql_query("select (select count(*) from knightbuylist where item_id = $itemid) as a, (select count(*) from knightmultisell where item_id = $itemid and $ms_buy) as b, (select count(*) from knightmultisell where item_id = $itemid and not $ms_buy) as c", $con);
 			if ($rc && mysql_num_rows($rc) && (mysql_result($rc,0,"a") + mysql_result($rc,0,"b") + mysql_result($rc,0,"c") > 0))
 			{
-				$sv_btn = array(0 => xip_t('Show all'), 1 => xip_t('Regular shops'), 2 => xip_t('Multisell (Adena)'), 3 => xip_t('Exchange'));
+				if ($shopview < 0)
+				{	$shopview = (mysql_result($rc,0,"a") > 0) ? 1 : ((mysql_result($rc,0,"b") > 0) ? 2 : 3);	}
+				$sv_btn = array(1 => xip_t('Regular shops'), 2 => xip_t('Multisell (Adena)'), 3 => xip_t('Exchange'), 0 => xip_t('Show all'));
 				echo "<center><table class=\"blanktab\" cellpadding=\"5\"><tr>";
 				foreach ($sv_btn as $sv_k => $sv_t)
 				{
@@ -449,6 +451,8 @@ if ($evaluser)
 				}
 				echo "</tr></table></center>";
 			}
+			if ($shopview < 0)
+			{	$shopview = 0;	}
 			$sql = "select price, shop_id from knightbuylist where item_id = $itemid" . (($shopview == 2 || $shopview == 3) ? " and 1 = 0" : "") . " order by price";
 			$result2 = mysql_query($sql,$con);
 			$count_r = mysql_num_rows($result2);
