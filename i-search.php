@@ -181,7 +181,7 @@ if ($evaluser)
 			if ($rec_count)
 			{	
 				$rec_id = mysql_result($rec_result,0,"rec_id");
-				$rec_level = mysql_result($rec_result,0,"level");
+				$rec_level = min(6, max(0, (int) mysql_result($rec_result,0,"level")));
 				echo "<td class=\"dropmain\"><a href=\"r-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&recid=$rec_id\" class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></a></td>";	
 			}
 			else
@@ -295,7 +295,7 @@ if ($evaluser)
 				if ($rec_count)
 				{	
 					$rec_id = mysql_result($rec_result,0,"rec_id");
-					$rec_level = mysql_result($rec_result,0,"level");
+					$rec_level = min(6, max(0, (int) mysql_result($rec_result,0,"level")));
 					echo "<td class=\"dropmain\"><a href=\"r-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&recid=$rec_id\" class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></a></td>";	
 				}
 				else
@@ -418,7 +418,7 @@ if ($evaluser)
 					if ($rec_count)
 					{	
 						$rec_id = mysql_result($rec_result,0,"rec_id");
-						$rec_level = mysql_result($rec_result,0,"level");
+						$rec_level = min(6, max(0, (int) mysql_result($rec_result,0,"level")));
 						echo "<td class=\"dropmain\"><a href=\"r-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&recid=$rec_id\" class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></a></td>";	
 					}
 					else
@@ -1042,7 +1042,7 @@ if ($evaluser)
 						if ($rec_count)
 						{	
 							$rec_id = mysql_result($rec_result,0,"rec_id");
-							$rec_level = mysql_result($rec_result,0,"level");
+							$rec_level = min(6, max(0, (int) mysql_result($rec_result,0,"level")));
 							echo "<td class=\"dropmain\"><a href=\"r-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&recid=$rec_id\" class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></a></td>";	
 						}
 						else
@@ -1195,7 +1195,7 @@ if ($evaluser)
 						if ($rec_count)
 						{	
 							$rec_id = mysql_result($rec_result,0,"rec_id");
-							$rec_level = mysql_result($rec_result,0,"level");
+							$rec_level = min(6, max(0, (int) mysql_result($rec_result,0,"level")));
 							echo "<td class=\"dropmain\"><a href=\"r-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&recid=$rec_id\" class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></a></td>";	
 						}
 						else
@@ -1350,7 +1350,7 @@ if ($evaluser)
 						if ($rec_count)
 						{	
 							$rec_id = mysql_result($rec_result,0,"rec_id");
-							$rec_level = mysql_result($rec_result,0,"level");
+							$rec_level = min(6, max(0, (int) mysql_result($rec_result,0,"level")));
 							echo "<td class=\"dropmain\"><a href=\"r-search.php?itemname=$itemname&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id&recid=$rec_id\" class=\"dropmain\"><img src=\"" . $images_dir . "rec" . $rec_level . ".gif\"></a></td>";	
 						}
 						else
