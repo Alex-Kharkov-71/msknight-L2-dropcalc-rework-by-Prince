@@ -70,8 +70,8 @@ $gdstyle = mysql_result($result_set,0,"gd_style");
 $gdsrvon = mysql_result($result_set,0,"gd_srvon");
 $gdcompress = mysql_result($result_set,0,"gd_compress");
 
-$character = $_REQUEST['c'];
-$server = $_REQUEST['s'];
+$character = isset($_REQUEST['c']) ? $_REQUEST['c'] : '';
+$server = isset($_REQUEST['s']) ? $_REQUEST['s'] : '';
 
 $file_loc = $images_loc_dir . 'gd' . $svr_dir_delimit;
 
@@ -376,13 +376,13 @@ elseif ($server_found)
 }
 
 if ($gdcompress == 1)
-{	imagejpeg($im, '', 90);	}
+{	imagejpeg($im, null, 90);	}
 elseif ($gdcompress == 2)
-{	imagejpeg($im, '', 75);	}
+{	imagejpeg($im, null, 75);	}
 elseif ($gdcompress == 3)
-{	imagejpeg($im, '', 60);	}
+{	imagejpeg($im, null, 60);	}
 else
-{	imagejpeg($im, '', 100);	}
+{	imagejpeg($im, null, 100);	}
 imagedestroy($im);
 
 ?>
