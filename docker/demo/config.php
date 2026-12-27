@@ -37,7 +37,8 @@ For Windows 2003 servers, delimeters are "//"
 //    Use it when the game server runs on another machine than the database.
 $gameservers = ARRAY(
 ARRAY("Demo x5", getenv("DB_HOST"), getenv('DB_GAME1'), getenv('DB_USER'), getenv('DB_PASS'), 0, "/nonexistent/", 7777, getenv('DB_GAME1'), "", "", "", 10, ""),
-ARRAY("Demo PvP x100", getenv("DB_HOST"), getenv('DB_GAME2'), getenv('DB_USER'), getenv('DB_PASS'), 0, "/nonexistent/", 7777, getenv('DB_GAME2'), "", "", "", 10, "")
+ARRAY("Demo PvP x100", getenv("DB_HOST"), getenv('DB_GAME2'), getenv('DB_USER'), getenv('DB_PASS'), 0, "/nonexistent/", 7777, getenv('DB_GAME2'), "", "", "", 10, ""),
+ARRAY("Demo Test", getenv("DB_HOST"), getenv('DB_GAME3'), getenv('DB_USER'), getenv('DB_PASS'), 0, "/nonexistent/", 7777, getenv('DB_GAME3'), "", "", "", 10, "")
 );
 
 
