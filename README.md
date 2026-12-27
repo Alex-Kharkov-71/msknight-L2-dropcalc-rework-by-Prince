@@ -11,6 +11,13 @@ PHP 5 + l2jserver) to **PHP 8** and **L2JMobius CT 2.6 High Five**.
 > (l2jserver, aCis, ...) are untested and will most likely need changes.
 > Try it on a **test server first**: many GM tools write straight to the game database.
 
+## Live demo
+
+**<https://demo.wolfempire.net>** — log in as `guest` with an empty password.
+
+The demo runs on a copy of a real server database with all names anonymised; it is read-only, so nothing you do
+there is saved. The container setup is in [docker/demo](docker/demo/README.md).
+
 ## Features
 
 - Drop / spoil / quest-item calculator with the real two-step chances of the XML datapack
