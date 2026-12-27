@@ -148,7 +148,8 @@ if (!$recsinknightdrop)
 // If user name is empty, then just exit out.  If password is empty print message, else carry on.
 if (!empty($username))
 {
-	if (empty($userpasswd) && empty($token))
+	$is_guest_login = (!empty($guest_allow) && $username == 'guest');   // guests need no password
+	if (empty($userpasswd) && empty($token) && !$is_guest_login)
 	{
 		wrap_start_dummy($username, $token, $_GET, $_POST, $langval, $default_lang, $language_array, $top_ten, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $guest_allow, $all_users_maps, $all_users_recipe, $register_allow);
 		writeerror("Sorry, didn't detect a password.");
@@ -156,6 +157,8 @@ if (!empty($username))
 	}
 	else
 	{
+	if (empty($token) && $is_guest_login)
+	{	$token = 1;	}
 	if (empty($token))
 	{	$token = evalUserPass($username, $userpasswd, $ipaddr, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $guest_allow, $all_users_maps, $all_users_recipe);	}
 	if	($token == 0)
