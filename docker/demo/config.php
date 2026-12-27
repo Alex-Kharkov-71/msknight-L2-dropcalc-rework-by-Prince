@@ -189,4 +189,4 @@ $core_db_user = $gameservers[0][3];
 $core_db_psswd = $gameservers[0][4];
 $skin_dir = "$skin_id";
 
-require_once __DIR__ . '/mysql_compat.php';
+require_once '/var/www/html/mysql_compat.php';   // config.php lives in /etc/dropcalc here, the code in /var/www/html
