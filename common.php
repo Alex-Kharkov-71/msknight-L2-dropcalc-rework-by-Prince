@@ -129,7 +129,12 @@ $user_access_lvl = 0;
 $user_game_acc = "";
 $user_map_access = $guest_user_maps;
 if (($guest_allow) && ($username == 'guest'))
-{	return 1;}
+{
+	// Demo site: the database is anonymised and the DB user is read-only, so the guest may see GM-level views (clans, characters, accounts).
+	if (!empty($GLOBALS['demo_mode']))
+	{	$user_access_lvl = (int) $GLOBALS['sec_inc_gmlevel'];	$user_map_access = 2147483647;	}
+	return 1;
+}
 
 // Connect to DB
 $con2 = mysql_connect($dblog_location,$dblog_user,$dblog_psswd);
