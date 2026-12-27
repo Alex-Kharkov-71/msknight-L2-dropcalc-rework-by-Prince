@@ -1052,11 +1052,15 @@ function logserver_status_host()
 
 function gameserver_online($i)
 {
+	if (!empty($GLOBALS['demo_mode']))
+	{	return true;	}   // public demo: no real game server to ask
 	return checkport(gameserver_status_host($i), $GLOBALS['gameservers'][$i][7] ?? 0, status_timeout());
 }
 
 function logserver_online()
 {
+	if (!empty($GLOBALS['demo_mode']))
+	{	return true;	}
 	return checkport(logserver_status_host(), $GLOBALS['dblog_port'] ?? 2106, status_timeout());
 }
 

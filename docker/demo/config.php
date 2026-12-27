@@ -35,6 +35,9 @@ For Windows 2003 servers, delimeters are "//"
 //       console (old l2jserver). L2JMobius has none: leave "", "", "", 10.
 // 13 (optional) host used for the online lamp. If empty, [9] is tried, then [1].
 //    Use it when the game server runs on another machine than the database.
+// Public demo: server lamps always show "online" (there is no game server to ask, and a real check would wait for timeouts).
+$demo_mode = true;
+
 $gameservers = ARRAY(
 ARRAY("Demo x5", getenv("DB_HOST"), getenv('DB_GAME1'), getenv('DB_USER'), getenv('DB_PASS'), 0, "/nonexistent/", 7777, getenv('DB_GAME1'), "", "", "", 10, ""),
 ARRAY("Demo PvP x100", getenv("DB_HOST"), getenv('DB_GAME2'), getenv('DB_USER'), getenv('DB_PASS'), 0, "/nonexistent/", 7777, getenv('DB_GAME2'), "", "", "", 10, ""),
