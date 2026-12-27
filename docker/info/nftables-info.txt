@@ -1,0 +1,8 @@
+# /etc/nftables.conf, chain input, next to the demo rule:
+
+       # DropCalc public site container -> MariaDB
+       iifname "br-info" ip saddr 172.30.30.2 ip daddr 172.30.30.1 tcp dport 3306 accept
+
+# MariaDB must listen on 172.30.30.1 too (bind-address / extra listen), the network is created by the first "docker compose up".
+# The home server reaches MariaDB for the hourly copy over your tunnel (WireGuard etc.), see ../../docs/PUBLIC_MIRROR_RU.md, section 1.
+# Apply:  nft -c -f /etc/nftables.conf && systemctl reload nftables ; systemctl restart docker

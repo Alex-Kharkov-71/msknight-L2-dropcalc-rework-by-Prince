@@ -1,0 +1,40 @@
+# Public DropCalc (info.wolfempire.net) with the hourly copy of the real databases (pub_*), one container: apache + php.
+# Usage: cd docker/info && cp env.example .env && nano .env && docker compose up -d --build
+name: dropcalc-info
+services:
+  web:
+    build: ../demo                      # the same image as the demo
+    restart: unless-stopped
+    environment:
+      DB_HOST: ${DB_HOST:-172.30.30.1}
+      DB_USER: ${DB_USER:-dropcalc}
+      DB_PASS: ${DB_PASS:?set DB_PASS in .env}
+      PEPPER: ${PEPPER:?set PEPPER in .env}
+      DB_LOGIN: ${DB_LOGIN:-pub_login}
+      DB_GAME1: ${DB_GAME1:-pub_l2s1}
+      DB_GAME2: ${DB_GAME2:-pub_l2s2}
+      NAME1: ${NAME1:-Server 1}
+      NAME2: ${NAME2:-Server 2}
+    read_only: true
+    tmpfs: [/tmp, /var/run/apache2, /var/lock/apache2]
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 200
+    volumes:
+      - ../../:/var/www/html:ro
+      - ./config.php:/etc/dropcalc/config.php:ro
+    ports:
+      - "127.0.0.1:8082:8080"           # the front nginx proxies to this port
+    networks:
+      app:
+        ipv4_address: 172.30.30.2
+networks:
+  app:
+    driver_opts:
+      com.docker.network.bridge.name: br-info
+    ipam:
+      config:
+        - subnet: 172.30.30.0/24        # not 172.30.10.0 (forum) and not 172.30.20.0 (demo)
+          gateway: 172.30.30.1

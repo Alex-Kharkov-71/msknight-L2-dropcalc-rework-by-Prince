@@ -32,6 +32,10 @@ sync_db() {            # $1 = home db, $2 = public db, $3 = "login" for the acco
       UPDATE account_login_history SET ip = '';
       TRUNCATE TABLE account_data;" 2>/dev/null
   fi
+  if [ "$kind" != "login" ]; then
+    # private player data that must not appear on the public side (missing tables are ignored)
+    "${R[@]}" --force "$stage" -e "TRUNCATE TABLE character_mail; TRUNCATE TABLE character_macroses; TRUNCATE TABLE petition_feedback;" 2>/dev/null
+  fi
   # atomic swap of all tables in one statement
   local stmt="" live
   live=$("${R[@]}" -N -B -e "SELECT table_name FROM information_schema.tables WHERE table_schema='$pub'")
