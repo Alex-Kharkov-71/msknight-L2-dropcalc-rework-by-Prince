@@ -573,4 +573,9 @@ $lang_imp = $lang_imp + array(
 'Hide shop' => 'Скрыть магазин',
 'Item' => 'Предмет',
 );
+$lang_loc_pet = "Инвентарь питомца";
+$lang_loc_clanwh = "Склад клана";
+$lang_loc_mail = "Почта";
+$lang_loc_refund = "Возврат";
+$lang_loc_lease = "Аренда";
 ?>

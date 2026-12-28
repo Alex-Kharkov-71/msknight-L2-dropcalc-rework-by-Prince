@@ -744,7 +744,24 @@ if ($evaluser)
 				$srch_text = "FREIGHT";	}
 			if ($main_loop == 4)
 			{	$title_text = "$lang_unknown";
-				$srch_text = "UNKNOWN";	}
+				$srch_text = "UNKNOWN";
+				// Name the leftover locations (pet inventory, clan warehouse, mail ...) instead of just "Unknown".
+				$loc_names = array('PET' => isset($lang_loc_pet) ? $lang_loc_pet : 'Pet inventory',
+					'PET_EQUIP' => isset($lang_loc_pet) ? $lang_loc_pet : 'Pet inventory',
+					'CLANWH' => isset($lang_loc_clanwh) ? $lang_loc_clanwh : 'Clan warehouse',
+					'MAIL' => isset($lang_loc_mail) ? $lang_loc_mail : 'Mail',
+					'REFUND' => isset($lang_loc_refund) ? $lang_loc_refund : 'Refund',
+					'LEASE' => isset($lang_loc_lease) ? $lang_loc_lease : 'Lease');
+				$loc_found = array();
+				for ($li = 0; $li < $count; $li++)
+				{
+					$l_loc = mysql_result($result,$li,"loc");
+					if (!in_array($l_loc, array("PAPERDOLL", "INVENTORY", "WAREHOUSE", "FREIGHT")))
+					{	$loc_found[$loc_names[$l_loc] ?? $lang_unknown] = 1;	}
+				}
+				if ($loc_found)
+				{	$title_text = implode(' / ', array_keys($loc_found));	}
+			}
 			$main_title = 0;
 			$title_a = 0;
 			$title_b = 0;

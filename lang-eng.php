@@ -162,4 +162,9 @@ $lang_shops_nospawn = "Without a spawn";
 $lang_shops_all = "All shops";
 $lang_shops_nonpc = "Buylist without NPC";
 $lang_close = "Close";
+$lang_loc_pet = "Pet inventory";
+$lang_loc_clanwh = "Clan warehouse";
+$lang_loc_mail = "Mail";
+$lang_loc_refund = "Refund";
+$lang_loc_lease = "Lease";
 ?>
