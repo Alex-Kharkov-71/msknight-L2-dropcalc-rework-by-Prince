@@ -132,7 +132,7 @@ if ($evaluser)
 			}
 
 			if ($account)
-			{	delete_acc($account, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $knight_db);	}
+			{	delete_acc($account, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb);	}
 			elseif (!$dormant)
 			{	delete_char($character, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb);	}	
 			else
@@ -152,7 +152,7 @@ if ($evaluser)
 					while ($i < $count)
 					{	
 						$accountname = mysql_result($result,$i,"login");
-						delete_acc($accountname, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $knight_db);		
+						delete_acc($accountname, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb);		
 						$i++;
 					}
 					echo "<h2 class=\"popmain\">$count dormant accounts found.</h2>";

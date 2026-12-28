@@ -152,7 +152,7 @@ if (!empty($username))
 	$is_guest_login = (!empty($guest_allow) && $username == 'guest');   // guests need no password
 	if (empty($userpasswd) && empty($token) && !$is_guest_login)
 	{
-		wrap_start_dummy($username, $token, $_GET, $_POST, $langval, $default_lang, $language_array, $top_ten, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $guest_allow, $all_users_maps, $all_users_recipe, $register_allow);
+		wrap_start_dummy($username, $token, $_GET, $_POST, $langval, $default_lang, $language_array, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $guest_allow, $all_users_maps, $all_users_recipe, $register_allow);
 		writeerror("Sorry, didn't detect a password.");
 		wrap_end_dummy($username, $token, $_GET, $_POST, $langval, $language_array, $top_ten, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $sec_inc_gmlevel, $sec_inc_admin, $refresh_timer, $refresh_string, $quality_level);
 	}
@@ -161,7 +161,7 @@ if (!empty($username))
 	if (empty($token) && $is_guest_login)
 	{	$token = 1;	}
 	if (empty($token))
-	{	$token = evalUserPass($username, $userpasswd, $ipaddr, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $guest_allow, $all_users_maps, $all_users_recipe);	}
+	{	$token = evalUserPass($username, $userpasswd, $ipaddr, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb);	}
 	if	($token == 0)
 		{
 			wrap_start_dummy($username, $token, $_GET, $_POST, $langval, $default_lang, $language_array,  $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $guest_allow, $all_users_maps, $all_users_recipe, $register_allow);
