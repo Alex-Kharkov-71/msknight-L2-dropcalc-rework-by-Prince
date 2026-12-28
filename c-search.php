@@ -818,8 +818,8 @@ if ($evaluser)
 						$e_count = 0;
 						while ($r_array = mysql_fetch_assoc($result3))
 						{
-							$elem_type = $r_array[elemType];
-							$elem_value = $r_array[elemValue];
+							$elem_type = $r_array['elemType'];
+							$elem_value = $r_array['elemValue'];
 							$elem_name = element_name($elem_type);
 							if ($e_count == 0)
 							{	echo "<br><font class=\"descrip\"><strong>";	}
@@ -965,8 +965,8 @@ if ($evaluser)
 						$e_count = 0;
 						while ($r_array = mysql_fetch_assoc($result3))
 						{
-							$elem_type = $r_array[elemType];
-							$elem_value = $r_array[elemValue];
+							$elem_type = $r_array['elemType'];
+							$elem_value = $r_array['elemValue'];
 							$elem_name = element_name($elem_type);
 							if ($e_count == 0)
 							{	echo "<br><font class=\"descrip\"><strong>";	}
@@ -1101,8 +1101,8 @@ if ($evaluser)
 						$e_count = 0;
 						while ($r_array = mysql_fetch_assoc($result3))
 						{
-							$elem_type = $r_array[elemType];
-							$elem_value = $r_array[elemValue];
+							$elem_type = $r_array['elemType'];
+							$elem_value = $r_array['elemValue'];
 							$elem_name = element_name($elem_type);
 							if ($e_count == 0)
 							{	echo "<br><font class=\"descrip\"><strong>";	}

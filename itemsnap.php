@@ -71,9 +71,9 @@ if ($evaluser)
 		$count = 0;
 		while ($r_array = mysql_fetch_assoc($result))
 		{
-			$owner_id = $r_array[owner_id];
-			$object_id = $r_array[object_id];
-			$enchant_level = $r_array[enchant_level];
+			$owner_id = $r_array['owner_id'];
+			$object_id = $r_array['object_id'];
+			$enchant_level = $r_array['enchant_level'];
 			$sql = "insert into $knight_db.itemlog (`object_id`, `index_id`, `timestamp`, `owner_id`, `enchant_level`, `this_run`) values ($object_id, 0, $timestamp, $owner_id, $enchant_level, 1)";
 			$result2 = mysql_query($sql,$con);
 			$count++;

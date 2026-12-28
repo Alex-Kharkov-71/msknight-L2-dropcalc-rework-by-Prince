@@ -75,19 +75,19 @@ if ($evaluser)
 		$count = 0;
 		while ($r_array = mysql_fetch_assoc($result))
 		{
-			$owner_id = $r_array[owner_id];
-			$object_id = $r_array[object_id];
-			$enchant_level = $r_array[enchant_level];
-			$timestamp = $r_array[timestamp];
+			$owner_id = $r_array['owner_id'];
+			$object_id = $r_array['object_id'];
+			$enchant_level = $r_array['enchant_level'];
+			$timestamp = $r_array['timestamp'];
 			$sql = "select index_id, owner_id, enchant_level from $knight_db.itemlog where object_id = $object_id and this_run = 0 order by index_id desc limit 1";
 			$result2 = mysql_query($sql,$con);
 			$index_id = 0;
 			while ($r_array = mysql_fetch_assoc($result2))
 			{	
-				$index_id = $r_array[index_id];	
+				$index_id = $r_array['index_id'];	
 				// If there is no change in owner or enchantment, then there is no change.
-				$own_id = $r_array[owner_id];	
-				$ench = $r_array[enchant_level];	
+				$own_id = $r_array['owner_id'];	
+				$ench = $r_array['enchant_level'];	
 				if (($ench == $enchant_level) and ($own_id == $owner_id))
 				{	$index_id = -1;	}
 			}

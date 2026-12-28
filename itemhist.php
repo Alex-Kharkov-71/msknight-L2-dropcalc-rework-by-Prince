@@ -96,15 +96,15 @@ if ($evaluser)
 			$count = 0;
 			while ($r_array = mysql_fetch_assoc($result))
 			{	
-				$timestamp = $r_array[timestamp];	
-				$own_id = $r_array[owner_id];	
-				$ench = $r_array[enchant_level];
+				$timestamp = $r_array['timestamp'];	
+				$own_id = $r_array['owner_id'];	
+				$ench = $r_array['enchant_level'];
 				$outdate = date("Y M d H:i", $timestamp);
 				$sql = "select char_name from characters where charId = $own_id";
 				$result2 = mysql_query($sql,$con);
 				$own_name = "unknown";
 				while ($r_array = mysql_fetch_assoc($result2))
-				{	$own_name = $r_array[char_name];	}
+				{	$own_name = $r_array['char_name'];	}
 				if ($count == 0)
 				{	echo "<table cellpadding=\"2\"><tr><td>Time</td><td>Owner</td><td>Ench</td></tr>";	}
 				echo "<tr><td><p>$outdate</p></td><td><p>$own_name</p></td><td><p>$ench</p></td></tr>";
@@ -122,25 +122,25 @@ if ($evaluser)
 			$count = 0;
 			while ($r_array = mysql_fetch_assoc($result))
 			{	
-				$timestamp = $r_array[timestamp];	
-				$own_id = $r_array[owner_id];	
-				$ench = $r_array[enchant_level];
-				$obj_id = $r_array[object_id];
+				$timestamp = $r_array['timestamp'];	
+				$own_id = $r_array['owner_id'];	
+				$ench = $r_array['enchant_level'];
+				$obj_id = $r_array['object_id'];
 				$outdate = date("Y M d H:i", $timestamp);
 				$sql = "select item_id from items where object_id = $obj_id";
 				$result2 = mysql_query($sql,$con);
 				$item_name = "unknown";
 				while ($r_array = mysql_fetch_assoc($result2))
 				{	
-					$name_id = $r_array[item_id];
+					$name_id = $r_array['item_id'];
 					$sql = "select name from knightweapon where item_id = $name_id";
 					$result3 = mysql_query($sql,$con);
 					while ($r_array = mysql_fetch_assoc($result3))
-					{	$item_name = $r_array[name];	}
+					{	$item_name = $r_array['name'];	}
 					$sql = "select name from knightarmour where item_id = $name_id";
 					$result3 = mysql_query($sql,$con);
 					while ($r_array = mysql_fetch_assoc($result3))
-					{	$item_name = $r_array[name];	}
+					{	$item_name = $r_array['name'];	}
 				}
 				if ($count == 0)
 				{	echo "<table cellpadding=\"2\"><tr><td>Time</td><td>Item</td><td>Ench</td></tr>";	}
@@ -157,37 +157,37 @@ if ($evaluser)
 			$sql = "select account_name from characters where charId = $fromuser";
 			$result = mysql_query($sql,$con);
 			while ($r_array = mysql_fetch_assoc($result))
-			{	$fromuser = $r_array[account_name];	}
+			{	$fromuser = $r_array['account_name'];	}
 			$sql = "select * from $knight_db.itemlog where owner_id in (select charId from characters where account_name = '$fromuser') order by timestamp desc";
 			$result = mysql_query($sql,$con);
 			$count = 0;
 			while ($r_array = mysql_fetch_assoc($result))
 			{	
-				$timestamp = $r_array[timestamp];	
-				$own_id = $r_array[owner_id];	
-				$ench = $r_array[enchant_level];
-				$obj_id = $r_array[object_id];
+				$timestamp = $r_array['timestamp'];	
+				$own_id = $r_array['owner_id'];	
+				$ench = $r_array['enchant_level'];
+				$obj_id = $r_array['object_id'];
 				$outdate = date("Y M d H:i", $timestamp);
 				$sql = "select char_name from characters where charId = $own_id";
 				$result2 = mysql_query($sql,$con);
 				$own_name = "unknown";
 				while ($r_array = mysql_fetch_assoc($result2))
-				{	$own_name = $r_array[char_name];	}
+				{	$own_name = $r_array['char_name'];	}
 				$sql = "select item_id from items where object_id = $obj_id";
 				$result2 = mysql_query($sql,$con);
 				
 				$item_name = "unknown";
 				while ($r_array = mysql_fetch_assoc($result2))
 				{	
-					$name_id = $r_array[item_id];
+					$name_id = $r_array['item_id'];
 					$sql = "select name from knightweapon where item_id = $name_id";
 					$result3 = mysql_query($sql,$con);
 					while ($r_array = mysql_fetch_assoc($result3))
-					{	$item_name = $r_array[name];	}
+					{	$item_name = $r_array['name'];	}
 					$sql = "select name from knightarmour where item_id = $name_id";
 					$result3 = mysql_query($sql,$con);
 					while ($r_array = mysql_fetch_assoc($result3))
-					{	$item_name = $r_array[name];	}
+					{	$item_name = $r_array['name'];	}
 				}
 				if ($count == 0)
 				{	echo "<table cellpadding=\"2\"><tr><td>Time</td><td>Item</td><td>Owner</td><td>Ench</td></tr>";	}
@@ -204,7 +204,7 @@ if ($evaluser)
 			$sql = "select account_name from characters where charId = $fromuser";
 			$result = mysql_query($sql,$con);
 			while ($r_array = mysql_fetch_assoc($result))
-			{	$fromuser = $r_array[account_name];	}
+			{	$fromuser = $r_array['account_name'];	}
 			$acclist = "(";
 			$sql = "select login from $dblog_l2jdb.accounts where lastIP = (select lastIP from $dblog_l2jdb.accounts where login = '$fromuser')";
 			$result = mysql_query($sql,$con2);
@@ -213,7 +213,7 @@ if ($evaluser)
 			{	
 				if ($count > 0)
 				{	$acclist = $acclist . ', ';	}
-				$acclist = $acclist . "'" . $r_array[login]. "'";
+				$acclist = $acclist . "'" . $r_array['login']. "'";
 				$count++;
 				}
 			$acclist = $acclist . ")";
@@ -222,10 +222,10 @@ if ($evaluser)
 			$count = 0;
 			while ($r_array = mysql_fetch_assoc($result))
 			{	
-				$timestamp = $r_array[timestamp];	
-				$own_id = $r_array[owner_id];	
-				$ench = $r_array[enchant_level];
-				$obj_id = $r_array[object_id];
+				$timestamp = $r_array['timestamp'];	
+				$own_id = $r_array['owner_id'];	
+				$ench = $r_array['enchant_level'];
+				$obj_id = $r_array['object_id'];
 				$outdate = date("Y M d H:i", $timestamp);
 				$sql = "select account_name, char_name from characters where charId = $own_id";
 				$result2 = mysql_query($sql,$con);
@@ -233,8 +233,8 @@ if ($evaluser)
 				$acc_name = "unknown";
 				while ($r_array = mysql_fetch_assoc($result2))
 				{	
-					$own_name = $r_array[char_name];
-					$acc_name = $r_array[account_name];
+					$own_name = $r_array['char_name'];
+					$acc_name = $r_array['account_name'];
 				}
 				$sql = "select item_id from items where object_id = $obj_id";
 				$result2 = mysql_query($sql,$con);
@@ -242,15 +242,15 @@ if ($evaluser)
 				$item_name = "unknown";
 				while ($r_array = mysql_fetch_assoc($result2))
 				{	
-					$name_id = $r_array[item_id];
+					$name_id = $r_array['item_id'];
 					$sql = "select name from knightweapon where item_id = $name_id";
 					$result3 = mysql_query($sql,$con);
 					while ($r_array = mysql_fetch_assoc($result3))
-					{	$item_name = $r_array[name];	}
+					{	$item_name = $r_array['name'];	}
 					$sql = "select name from knightarmour where item_id = $name_id";
 					$result3 = mysql_query($sql,$con);
 					while ($r_array = mysql_fetch_assoc($result3))
-					{	$item_name = $r_array[name];	}
+					{	$item_name = $r_array['name'];	}
 				}
 				if ($count == 0)
 				{	echo "<table cellpadding=\"2\"><tr><td>Time</td><td>Item</td><td>Owner</td><td>Account</td><td>Ench</td></tr>";	}
@@ -269,10 +269,10 @@ if ($evaluser)
 			$count = 0;
 			while ($r_array = mysql_fetch_assoc($result))
 			{	
-				$timestamp = $r_array[timestamp];	
-				$owner = $r_array[owner];	
-				$ench = $r_array[enchant_level];
-				$obj_name = $r_array[objectname];
+				$timestamp = $r_array['timestamp'];	
+				$owner = $r_array['owner'];	
+				$ench = $r_array['enchant_level'];
+				$obj_name = $r_array['objectname'];
 				$outdate = date("Y M d H:i", $timestamp);
 	
 				if ($count == 0)
