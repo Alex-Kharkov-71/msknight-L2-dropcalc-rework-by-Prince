@@ -82,7 +82,7 @@ function authSendEmail($toaddress, $subject, $message, $smtpServer, $port, $time
     $headers  = "MIME-Version: 1.0" . $newLine;
     $headers .= "Content-type: text/html; charset=iso-8859-1" . $newLine;
     $headers .= "To: <$toaddress>" . $newLine;
-    $headers .= "From: $bname <$email>" . $newLine;
+    $headers .= "From: $email <$email>" . $newLine;
     $headers .= "Date: $date" . $newLine;
 	
     fputs($smtpConnect, "To: $toaddress" . $newLine ."From: $email" . $newLine ."Date: $date" . $newLine ."Subject: $subject" . $newLine ."$headers" . $newLine . $newLine ."$message" . $newLine ."." . $newLine ."");

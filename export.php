@@ -220,7 +220,7 @@ function export_character($character, $db_location,$db_user,$db_psswd, $db_l2jdb
 				{	$item_id = $value;	}
 			}
 			echo "\r\n";
-			if (($item_id == 6648) || ($item_id == 6650) || ($item_id == 4425) || ($item_id == 6649) || ($item_id == 2375) || ($item_id == 4424) || ($item_ide == 4423) || ($item_id == 4422) || ($item_id == 3502) || ($item_ide == 3501) || ($item_ide == 3500))
+			if (($item_id == 6648) || ($item_id == 6650) || ($item_id == 4425) || ($item_id == 6649) || ($item_id == 2375) || ($item_id == 4424) || ($item_id == 4423) || ($item_id == 4422) || ($item_id == 3502) || ($item_id == 3501) || ($item_id == 3500))
 			{
 				$pet_id = $r_array['object_id'];
 				if ($result2 = mysql_query("select * from pets where item_charId = '$pet_id'",$con))

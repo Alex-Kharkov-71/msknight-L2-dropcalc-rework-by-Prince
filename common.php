@@ -754,6 +754,7 @@ function delete_char($character, $db_location, $db_user, $db_psswd, $db_l2jdb, $
 // Delete an account from the gameserver database
 function delete_acc($account, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb)
 {
+	global $knight_db;
 	$con2 = mysql_connect($dblog_location,$dblog_user,$dblog_psswd);
 	if (!$con2)
 	{
@@ -823,6 +824,7 @@ function iptonum($ip)
 // Scan for attempted hacking.
 function bot_scan($username, $token, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb, $db_tokenexp, $guest_allow, $all_users_maps, $all_users_recipe, $sec_inc_admin, $sec_inc_gmlevel, $guest_user_maps, $telnet_host, $telnet_port, $telnet_timeout, $telnet_password)
 {
+	global $knight_db;
 	// Connect to DB, and try to retrieve the user details.
 	$con2 = mysql_connect($dblog_location,$dblog_user,$dblog_psswd);
 	if (!$con2)
@@ -914,7 +916,7 @@ function bot_scan($username, $token, $db_location, $db_user, $db_psswd, $db_l2jd
 			$count = 0;
 			$name_user = "Auto Ban System - " . date('dS F Y \- h:iA T');
 			// Find the highest numbered note in the table against this account.
-			$result = mysql_query("select notenum from $knight_db.accnotes where charname = '$accountname' order by notenum DESC limit 1",$con);
+			$result = mysql_query("select notenum from $knight_db.accnotes where charname = '$accname' order by notenum DESC limit 1",$con);
 			$query_count = mysql_num_rows($result);
 			if ($query_count)									// If a previous note exists, then extract its number.
 			{	$count = mysql_result($result,0,"notenum");	}
@@ -971,7 +973,7 @@ function bot_scan($username, $token, $db_location, $db_user, $db_psswd, $db_l2jd
 			$count = 0;
 			$name_user = "Auto Ban System - " . date('dS F Y \- h:iA T');
 			// Find the highest numbered note in the table against this account.
-			$result2 = mysql_query("select notenum from $knight_db.accnotes where charname = '$accountname' order by notenum DESC limit 1",$con);
+			$result2 = mysql_query("select notenum from $knight_db.accnotes where charname = '$accname' order by notenum DESC limit 1",$con);
 			$query_count = mysql_num_rows($result2);
 			if ($query_count)									// If a previous note exists, then extract its number.
 			{	$count = mysql_result($result2,0,"notenum");	}

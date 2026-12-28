@@ -41,7 +41,7 @@ include($langfile);		// Import language variables.
 function calc_recipe($db_location, $db_user, $db_psswd, $db_l2jdb, $recipe, $characters, $charnames, $count, $qty, $time, $blue_code, $green_code, $red_code, $username, $token, $recipe_depth, $images_dir, $depth, $langval, $registered_type)
 {
 
-global $max_rec_make;
+global $max_rec_make, $use_duplicate, $server_id, $skin_id;
 
 	$con = mysql_connect($db_location,$db_user,$db_psswd);
 	mysql_query("SET NAMES 'utf8'", $con);
@@ -171,7 +171,7 @@ global $max_rec_make;
 				{	echo "<td class=\"dropmain\" valign=\"top\">";	}
 				else
 				{	echo "<td class=\"dropmain3\" valign=\"top\">";	}
-				echo "<p class=\"left\"><strong class=\"dropmain\"><img src=\"" . $images_dir . "items/$item_no2.gif\"> $item_qty <a href=\"i-search.php?$itemname=$i_name&itemid=$item_no&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id\" class=\"dropmain\">$obj_name</a>  :  ";
+				echo "<p class=\"left\"><strong class=\"dropmain\"><img src=\"" . $images_dir . "items/$item_no2.gif\"> $item_qty <a href=\"i-search.php?itemname=$obj_name&itemid=$item_no&username=$username&token=$token&langval=$langval&server_id=$server_id&skin_id=$skin_id\" class=\"dropmain\">$obj_name</a>  :  ";
 				
 				$i2=0;
 				$trip_num = 0;

@@ -17,6 +17,7 @@ no charge is made for its use.  Use is at users risk.
 
 function evalUserPass($username, $password, $ipaddr, $db_location, $db_user, $db_psswd, $db_l2jdb, $dblog_location, $dblog_user, $dblog_psswd, $dblog_l2jdb)
 {
+	global $password_pepper, $all_newusers_maps, $all_newusers_recipe, $all_newusers_character;
 	// Connect to DB
 	$con2 = mysql_connect($dblog_location,$dblog_user,$dblog_psswd);
 	mysql_query("SET NAMES 'utf8'", $con2);
